@@ -12,6 +12,16 @@ test("the first dog image is high priority, async decoded and keeps its reserved
   for (const attr of ['width="960"', 'height="540"', 'fetchpriority="high"', 'decoding="async"']) assert.ok(image.includes(attr));
 });
 
+
+test("the dog's first frame is a small still; the animated SVG replaces it after load (#179)", async () => {
+  const html = await readFile(new URL("../src/page.html", import.meta.url), "utf8");
+  const image = html.match(/<img[^>]*id="dogImg"[^>]*>/)[0];
+  assert.match(image, /src="\/assets\/shiba-still\.webp"/);
+  const still = await readFile(new URL("../public/assets/shiba-still.webp", import.meta.url));
+  assert.ok(still.length < 16 * 1024, "the still is " + still.length + " bytes; it should stay a small raster");
+  assert.match(app, /fetch\("\/assets\/shiba-run\.svg"\)/, "inlineDog still fetches the animated SVG");
+});
+
 for (const complete of [false, true]) test(`dog rig is queued once after load/error or an already complete image (${complete})`, () => {
   const events = {}, frames = [], timers = [];
   let calls = 0;

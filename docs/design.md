@@ -41,7 +41,8 @@ at about the same time.
 It was removed on 2026-11-17 (`058e3f369`), and the field's p75 LCP then rose for three days: 2,164 ms before the
 change → 2,512 → 2,720 ms (2026-11-19), with `#dogImg` the LCP element in 77% of desktop loads. The lab and the field
 disagree, so the preload is back from 2026-11-19 to read 48 hours of p75 before deciding anything else (#132 item 1).
-Meanwhile the dog animation, the image and its `fetchpriority` stay as they are: the site owner has ruled that out.
+The dog's animation and its `fetchpriority` stay as they are; only the first frame became a still (see "The dog",
+#179 item 3, approved 2026-12-12).
 
 ## Which exit is the proxy
 
@@ -147,6 +148,14 @@ GitHub did:
   taps from zooming iOS Safari.
 - The dog's element is looked up once: an ad blocker can take it off the page, and the pointer-following must then do
   nothing instead of throwing.
+- The first frame is a still, not the animation (#179 item 3, 2026-12-12): `#dogImg` points at `assets/shiba-still.webp`,
+  a 480×270 WebP of the same drawing (10 KB against the animated SVG's 18 KB on the wire), and `inlineDog()` fetches
+  and inlines `shiba-run.svg` after the image loads, so the dog starts running once the page is up. The still is the
+  largest element on most desktop loads, so its transfer is the LCP: at 400 ms RTT / 400 kbps the median fell from
+  2,812 ms to about 2,000 ms (a small local mirror serving both variants, brotli on, 4× CPU); at 4G (150 ms /
+  1.6 Mbps) LCP was already about 900 ms after the shell moved its head scripts behind the stylesheet (2026-12-12,
+  shell `9b71c22`). A raster smaller than the SVG is the point: the SVG itself is 158 KB raw and 13.6–17.8 KB
+  compressed, and svgo saved nothing (its paths are the bulk), so stripping SMIL from it does not help.
 - The balls that come back are squares built from `width` + `padding-bottom`, not `aspect-ratio`: in Safari 27 an
   absolutely positioned element whose `left` and `bottom` animate and whose height is `auto` ignores the ratio and
   stretches to the container's height, so the balls became tall ellipses flying over the dog (seen on 2026-11-23).
