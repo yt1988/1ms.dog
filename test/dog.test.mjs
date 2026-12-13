@@ -27,7 +27,7 @@ for (const complete of [false, true]) test(`dog rig is queued once after load/er
   let calls = 0;
   vm.runInNewContext(scheduling, {
     $: () => ({ complete, addEventListener: (name, fn) => { events[name] = fn; } }),
-    requestAnimationFrame: fn => frames.push(fn), setTimeout: fn => timers.push(fn), inlineDog: () => calls++,
+    requestAnimationFrame: fn => frames.push(fn), setTimeout: fn => timers.push(fn), inlineDog: () => calls++, calm: false, saveData: false,
   });
   assert.equal(frames.length, complete ? 1 : 0);
   events.load(); events.error(); events.load();
@@ -35,6 +35,20 @@ for (const complete of [false, true]) test(`dog rig is queued once after load/er
   assert.equal(calls, 0);
   frames[0](); assert.equal(calls, 0);
   assert.equal(timers.length, 1); timers[0](); assert.equal(calls, 1);
+});
+
+
+// a visitor who asked for less motion, or turned on a data saver, keeps the still: no fetch, no inline, no SMIL (#180)
+for (const [why, flags] of [["reduced motion", { calm: true }], ["a data saver", { saveData: true }]]) test(`the still dog stays under ${why}`, () => {
+  const events = {}, frames = [], timers = [];
+  let calls = 0;
+  vm.runInNewContext(scheduling, {
+    $: () => ({ complete: true, addEventListener: (name, fn) => { events[name] = fn; } }),
+    requestAnimationFrame: fn => frames.push(fn), setTimeout: fn => timers.push(fn), inlineDog: () => calls++, calm: false, saveData: false, ...flags,
+  });
+  events.load(); events.error(); events.load();
+  assert.equal(frames.length, 0, why + ": nothing is queued");
+  assert.equal(calls, 0, why + ": the animated SVG is not inlined");
 });
 
 test("failed dog fetch leaves the existing image in place", async () => {

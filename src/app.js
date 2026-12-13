@@ -16,6 +16,10 @@
   const byId = id => [...SVC.list, ...Object.values(SVC.packs).flat()].find(s => s.id === id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // A visitor who asked for less motion, or for fewer downloads, keeps the still dog: the running animation is
+  // decoration, and the animated SVG is 18 KB on the wire (#180)
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
   // Connection Checkup (check.1ms.dog; 1ms-shell docs/checkup.md) frames the home page with ?embed=checkup. Only when
   // the framing page is the one the shell names in <meta name="check">: anything else opens as the normal page.
   const CHECK = (() => {
@@ -65,6 +69,7 @@
   function queueDogRig() {
     if (dogQueued) return;
     dogQueued = true;
+    if (calm || saveData) return;                            // the still stays: no fetch, no SMIL
     requestAnimationFrame(() => setTimeout(inlineDog, 0));
   }
   dogImg.addEventListener("load", queueDogRig, { once: true });
@@ -135,7 +140,6 @@
   }
   // a class on the stage for one move, restarted if it is already running
   const act = (c, ms) => { stage.classList.remove(c); void stage.offsetWidth; stage.classList.add(c); clearTimeout(act[c]); act[c] = setTimeout(() => stage.classList.remove(c), ms); };
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const soon = (f, ms) => setTimeout(f, ms);
   // Comic marks around the dog (hearts, ?, !, dizzy stars, dust, smoke, sniffs), laid over the drawing's box
   const fxBox = document.createElement("span"); fxBox.className = "fx"; fxBox.setAttribute("aria-hidden", "true"); stage.append(fxBox);

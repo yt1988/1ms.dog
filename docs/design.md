@@ -156,6 +156,9 @@ GitHub did:
   1.6 Mbps) LCP was already about 900 ms after the shell moved its head scripts behind the stylesheet (2026-12-12,
   shell `9b71c22`). A raster smaller than the SVG is the point: the SVG itself is 158 KB raw and 13.6–17.8 KB
   compressed, and svgo saved nothing (its paths are the bulk), so stripping SMIL from it does not help.
+- A visitor who set "reduce motion", or whose connection reports a data saver (`navigator.connection.saveData`),
+  keeps that still: `queueDogRig()` returns before fetching the animated SVG, so no 18 KB download, no inlining and
+  no SMIL (#180). The CSS already stops the remaining animations under `prefers-reduced-motion`.
 - The balls that come back are squares built from `width` + `padding-bottom`, not `aspect-ratio`: in Safari 27 an
   absolutely positioned element whose `left` and `bottom` animate and whose height is `auto` ignores the ratio and
   stretches to the container's height, so the balls became tall ellipses flying over the dog (seen on 2026-11-23).
