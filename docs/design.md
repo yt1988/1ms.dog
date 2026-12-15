@@ -159,6 +159,14 @@ GitHub did:
 - A visitor who set "reduce motion", or whose connection reports a data saver (`navigator.connection.saveData`),
   keeps that still: `queueDogRig()` returns before fetching the animated SVG, so no 18 KB download, no inlining and
   no SMIL (#180). The CSS already stops the remaining animations under `prefers-reduced-motion`.
+- The still is preloaded from the head (#186 item 2, 2026-12-15): `<link rel="preload"
+  href="/assets/shiba-still.webp" as="image" fetchpriority="high">` sits beside the font preload, before the
+  render-blocking stylesheet, so the request starts before `#dogImg` is reached in the body. Streaming local mirror
+  of the live page, interleaved A/B (1440×900, 400 ms RTT / 400 kbps, 4× CPU, cold cache, 6 rounds per variant):
+  LCP median 1,712 → 1,578 ms, the image request moved from 724 ms to 458 ms. At 375×667 the LCP is `h1` and the
+  preload made no difference. The image itself, the animated SVG handoff and the `reduced-motion` / `saveData`
+  branches stay as they are; RUM desktop p75 is read for a week. The `data-paths` JSON attribute moved to single
+  quotes (~200 bytes saved per page) so the four longest home pages stay under the 30 KB HTML budget.
 - The balls that come back are squares built from `width` + `padding-bottom`, not `aspect-ratio`: in Safari 27 an
   absolutely positioned element whose `left` and `bottom` animate and whose height is `auto` ignores the ratio and
   stretches to the container's height, so the balls became tall ellipses flying over the dog (seen on 2026-11-23).

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" data-paths="{&quot;en&quot;:&quot;/kakao/&quot;,&quot;zh-CN&quot;:&quot;/zh-cn/kakao/&quot;,&quot;zh-TW&quot;:&quot;/zh-tw/kakao/&quot;,&quot;ja&quot;:&quot;/ja/kakao/&quot;,&quot;ko&quot;:&quot;/ko/kakao/&quot;,&quot;es&quot;:&quot;/es/kakao/&quot;,&quot;fr&quot;:&quot;/fr/kakao/&quot;,&quot;de&quot;:&quot;/de/kakao/&quot;,&quot;pt&quot;:&quot;/pt/kakao/&quot;,&quot;ru&quot;:&quot;/ru/kakao/&quot;}">
+<html lang="ja" data-paths='{"en":"/kakao/","zh-CN":"/zh-cn/kakao/","zh-TW":"/zh-tw/kakao/","ja":"/ja/kakao/","ko":"/ko/kakao/","es":"/es/kakao/","fr":"/fr/kakao/","de":"/de/kakao/","pt":"/pt/kakao/","ru":"/ru/kakao/"}'>
 <head>
 <meta charset="utf-8">
 <script>(function(){var d=document.documentElement,th=null,s=null;try{th=localStorage.getItem("1ms:theme");s=localStorage.getItem("1ms:lang")}catch(e){}if(th==="light"||th==="dark")d.setAttribute("data-theme",th);if(/[/]c[/][^/]+[/][^/]+[/]?$/.test(location.pathname))d.classList.add("cmp");if(!d.hasAttribute("data-root"))return;var P=JSON.parse(d.getAttribute("data-paths")||"{}"),l=null;try{var q=new URLSearchParams(location.search).get("lang");if(P[q])l=q}catch(e){}if(!l&&P[s])l=s;for(var ls=navigator.languages||[navigator.language||"en"],i=0;!l&&!s&&i<ls.length;i++){var x=String(ls[i]).toLowerCase(),b=x.split("-")[0];l=b==="zh"?(/tw|hk|mo|hant/.test(x)?"zh-TW":"zh-CN"):P[b]?b:null}if(l&&l!=="en"){var r=location.pathname.match(/[/](r[/][^/]+|c[/][^/]+[/][^/]+)[/]?$/);location.replace(P[l]+(r?r[0].slice(1):"")+location.hash)}})();</script>
@@ -49,6 +49,7 @@
 <meta name="twitter:description" content="ブラウザから Kakao の遅延を測定。Kakao への実際の HTTPS 往復を 10 回測り、中央値・初回接続・ジッターと、あなたの出口 IP・プロバイダを表示します。無料・登録不要。">
 <meta name="twitter:image" content="https://1ms.dog/og/ja.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"あなたの回線から Kakao はどれくらい速い？","url":"https://1ms.dog/ja/kakao/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"ブラウザから Kakao の遅延を測定。Kakao への実際の HTTPS 往復を 10 回測り、中央値・初回接続・ジッターと、あなたの出口 IP・プロバイダを表示します。無料・登録不要。","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/ja/"},{"@type":"ListItem","position":2,"name":"Kakao","item":"https://1ms.dog/ja/kakao/"}]}]}</script>
+<link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/app.5e607ea370.css">
 </head>

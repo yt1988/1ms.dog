@@ -13,6 +13,14 @@ test("the first dog image is high priority, async decoded and keeps its reserved
 });
 
 
+test("the head preloads the still dog with high priority before the stylesheet (#186)", async () => {
+  const html = await readFile(new URL("../src/page.html", import.meta.url), "utf8");
+  const head = html.slice(0, html.indexOf("</head>"));
+  const preload = '<link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">';
+  assert.ok(head.includes(preload), "the still dog is preloaded from the head");
+  assert.ok(head.indexOf(preload) < head.indexOf('rel="stylesheet"'), "the preload comes before the render-blocking stylesheet");
+});
+
 test("the dog's first frame is a small still; the animated SVG replaces it after load (#179)", async () => {
   const html = await readFile(new URL("../src/page.html", import.meta.url), "utf8");
   const image = html.match(/<img[^>]*id="dogImg"[^>]*>/)[0];
