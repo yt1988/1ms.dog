@@ -51,7 +51,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"¿Qué tan rápido es Yahoo Kimo desde tu red?","url":"https://1ms.dog/es/yahoo-tw/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Mide la latencia de Yahoo Kimo desde tu navegador: 10 viajes HTTPS reales a Yahoo Kimo, con la mediana, la primera conexión y el jitter, más tu IP de salida y tu proveedor. Gratis, sin registro.","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/es/"},{"@type":"ListItem","position":2,"name":"Yahoo Kimo","item":"https://1ms.dog/es/yahoo-tw/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.5e607ea370.css">
+<link rel="stylesheet" href="/assets/app.0eb530beab.css">
 </head>
 <body>
 <div class="app">
@@ -121,6 +121,14 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/es/"><span><b data-i="cta_h">¿Y el resto de servicios?</b><i data-i="cta_d">La página principal mide 40 servicios a la vez y te dice dónde está la lentitud.</i></span><span class="btn" data-i="cta_btn">Medir todos los servicios</span></a>
+    <section class="faq card" aria-labelledby="faqH">
+      <h2 id="faqH">Cómo funciona</h2>
+      <div class="qa"><h3>¿Qué tan rápido es Yahoo Kimo desde tu red?</h3><p>Para comparar, la página principal mide Yahoo Kimo junto con los demás servicios de Favoritos locales: LINE, ETtoday, PTT.</p></div>
+      <div class="qa"><h3>¿Cómo se mide la latencia?</h3><p>Tu navegador abre una conexión HTTPS real con cada servicio. La primera petición solo prepara la conexión (consulta DNS y saludos TCP y TLS); se muestra aparte y no cuenta. Luego se reutiliza la misma conexión para varias peticiones cronometradas y mostramos la mediana. Es la ida y vuelta de tu dispositivo al servidor más cercano, por tu Wi-Fi, tu proveedor y cualquier proxy: el retraso que de verdad notan tus apps.</p></div>
+      <div class="qa"><h3>¿Por qué es distinto del ping?</h3><p>El ping usa ICMP, que los navegadores no pueden enviar, y muchas redes tratan ICMP de forma distinta al tráfico normal, así que un buen ping no siempre significa una app rápida. La medición HTTPS sigue el mismo camino que las apps que usas. Las cifras suelen salir unos milisegundos más altas que el ping, porque el servidor tiene que responder una petición.</p></div>
+      <div class="qa"><h3>¿Qué significan las velocidades del perro?</h3><p>Rayo ≤ 30 ms: como estar en la misma ciudad. Carrera ≤ 80 ms: misma región. Trote ≤ 150 ms: suficiente para casi todo. Paseo ≤ 300 ms: se nota en juegos y llamadas. Siesta &gt; 300 ms: muy lejos o una ruta congestionada. No volvió: sin conexión en 5 segundos, así que desde aquí no se puede acceder al servicio. Por debajo de 2 ms aparece el legendario perro 1ms.</p></div>
+      <div class="qa"><h3>¿Se envían mis datos a algún sitio?</h3><p>Tus resultados no nos llegan. Las peticiones de latencia van directamente de tu navegador a los servicios que se miden. Para averiguar tu IP de salida, tu navegador consulta a 1ms.dog, a sus dos sondas propias (si están configuradas) y a algunos servicios públicos de consulta de IP, que ven tu IP, porque así funciona cualquier consulta de IP. Tu último resultado se queda en este navegador, para ver qué cambió. Un resultado solo sale de tu navegador si lo compartes o informas de un problema. Un enlace compartido lleva el país y los tiempos, más la ciudad y la red solo si marcas la casilla, y nunca direcciones IP. En 1ms.dog el enlace se acorta y se guarda una imagen del resultado para la vista previa en las apps de mensajería. Tras una prueba completa, tu navegador también intercambia unos pocos mensajes diminutos con el servidor de 1ms.dog en Tokio para medir el tiempo de ida y vuelta hasta allí; ese servidor no guarda registros.</p></div>
+    </section>
   </main>
 
   <footer class="foot">

@@ -51,7 +51,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"從你的網路連 Google 有多快？","url":"https://1ms.dog/zh-tw/google/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"在瀏覽器裡測 Google 的真實延遲：連續測 10 次到 Google 的 HTTPS 往返，給出中位延遲、首次連線時間和抖動，同時顯示你的出口 IP 和電信業者。免費，免註冊。","inLanguage":"zh-TW","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/zh-tw/"},{"@type":"ListItem","position":2,"name":"Google","item":"https://1ms.dog/zh-tw/google/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.5e607ea370.css">
+<link rel="stylesheet" href="/assets/app.0eb530beab.css">
 </head>
 <body>
 <div class="app">
@@ -121,6 +121,14 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/zh-tw/"><span><b data-i="cta_h">其他服務快不快？</b><i data-i="cta_d">首頁一次測 40 個常用服務，還會告訴你慢在哪一邊。</i></span><span class="btn" data-i="cta_btn">測全部服務</span></a>
+    <section class="faq card" aria-labelledby="faqH">
+      <h2 id="faqH">原理與常見問題</h2>
+      <div class="qa"><h3>從你的網路連 Google 有多快？</h3><p>想比較的話，首頁會把 Google 和其他常用網站服務一起測：Apple、Microsoft、Wikipedia、Amazon、Zoom。 Google 用的是 Google 的網路，往返的終點是離你最近的 Google 節點。Gemini、YouTube、Google Cloud CDN 也在同一個網路上：如果它們也慢，問題出在你到 Google 的線路，不在 Google。</p></div>
+      <div class="qa"><h3>延遲是怎麼測的？</h3><p>你的瀏覽器會和每個服務建立一條真實的 HTTPS 連線。第一次請求只用來建立連線（查詢 DNS、TCP 交握、TLS 加密交握），會分開顯示，不算進結果；接著在同一條連線上再送幾次請求計時，取中位數。所以你看到的，是從你的裝置經過 Wi‑Fi、電信業者和代理，到這個服務最近一台伺服器的一次往返，也就是你平常用 App 時實際感受到的延遲。</p></div>
+      <div class="qa"><h3>為什麼和 ping 的結果不一樣？</h3><p>ping 用的是 ICMP 協定，瀏覽器送不出去；而且很多網路處理 ICMP 的方式和一般流量不同，ping 快不代表用起來快。HTTPS 計時和你平常用的 App 走同一條路。數字通常會比 ping 高幾毫秒，因為伺服器要多處理一次請求。</p></div>
+      <div class="qa"><h3>狗狗的速度等級是什麼意思？</h3><p>閃電狗 ≤ 30 ms：差不多在同一個城市。飛奔 ≤ 80 ms：同一個地區。小跑 ≤ 150 ms：幾乎做什麼都夠用。散步 ≤ 300 ms：玩遊戲、視訊通話會覺得慢。趴著睡 &gt; 300 ms：距離太遠，或線路壅塞。沒叼回來：5 秒內沒連上，代表從這裡無法使用。低於 2 ms，會解鎖傳說中的 1ms 神犬。</p></div>
+      <div class="qa"><h3>我的資料會被傳到哪裡？</h3><p>測速結果不會傳給我們。延遲測試的請求都由你的瀏覽器直接送到被測的服務；查出口 IP 時，瀏覽器會詢問 1ms.dog、它自己設定的兩台探針（有設定才會請求）和幾個公開的 IP 查詢服務，它們當然會看到你的 IP，這本來就是查 IP 的方式。上次的結果只存在你的瀏覽器裡，用來告訴你網路有沒有變化。只有在你按下分享或回報問題時，結果才會離開瀏覽器：分享連結裡帶著國家和延遲，勾選後才加上城市和電信業者，從不包含 IP 位址；在 1ms.dog 上，連結會被縮短，並儲存一張結果卡片，當作聊天軟體裡的連結預覽。完整測試結束後，你的瀏覽器還會和 1ms.dog 在東京的伺服器互傳幾則很小的訊息，測一下到那裡的往返時間；那台伺服器不記錄日誌。</p></div>
+    </section>
   </main>
 
   <footer class="foot">

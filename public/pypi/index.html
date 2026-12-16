@@ -51,7 +51,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"How fast is PyPI from your network?","url":"https://1ms.dog/pypi/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Test PyPI latency from your own browser: 10 real HTTPS round trips to PyPI with the median, first connection time and jitter, plus your exit IP and ISP. Free, no sign-up.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/"},{"@type":"ListItem","position":2,"name":"PyPI","item":"https://1ms.dog/pypi/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.5e607ea370.css">
+<link rel="stylesheet" href="/assets/app.0eb530beab.css">
 </head>
 <body>
 <div class="app">
@@ -121,6 +121,14 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/"><span><b data-i="cta_h">How fast is everything else?</b><i data-i="cta_d">The home page tests 40 services at once and tells you where the slowdown is.</i></span><span class="btn" data-i="cta_btn">Test all services</span></a>
+    <section class="faq card" aria-labelledby="faqH">
+      <h2 id="faqH">How it works</h2>
+      <div class="qa"><h3>How fast is PyPI from your network?</h3><p>To compare, the home page tests PyPI together with the other Developer tools services: GitHub, npm, Docker Hub, Hugging Face. PyPI is served through Fastly's network, so the round trip ends at Fastly's nearest data center. Reddit, Nintendo, Fastly use the same network: if they're slow too, the problem is your route to Fastly, not PyPI.</p></div>
+      <div class="qa"><h3>How is latency measured?</h3><p>Your browser opens a real HTTPS connection to each service. The first request only sets up the connection (DNS lookup, TCP and TLS handshakes); it's shown separately and not counted. Then the same connection is reused for a few timed requests, and we show the median. So you see one round trip from your device to the service's nearest server, through your Wi-Fi, provider and any proxy: the delay your apps actually feel.</p></div>
+      <div class="qa"><h3>Why is this different from ping?</h3><p>Ping uses ICMP, which browsers can't send, and many networks treat ICMP differently from normal traffic, so a good ping doesn't always mean a fast app. HTTPS timing takes the same path as the apps you use. The numbers are usually a few milliseconds higher than ping, because the server has to answer a request.</p></div>
+      <div class="qa"><h3>What do the dog speeds mean?</h3><p>Zoomies ≤ 30 ms: about the same city. Sprint ≤ 80 ms: same region. Trot ≤ 150 ms: fine for almost everything. Stroll ≤ 300 ms: you'll notice it in games and calls. Nap &gt; 300 ms: far away, or a congested route. Not back: no connection within 5 seconds, so the service can't be reached from here. Under 2 ms unlocks the legendary 1ms dog.</p></div>
+      <div class="qa"><h3>Is my data sent anywhere?</h3><p>Your results aren't sent to us. Latency requests go straight from your browser to the services being tested. To find your exit IP, your browser asks 1ms.dog, its own two probes when configured, and a few public IP lookup services, and they see your IP, because that's how an IP check works. Your last result stays in this browser so the dog can tell you if anything changed. A result leaves your browser only when you share it or report a problem. A shared link carries the country and timings, plus city and network only if you tick the box, and never IP addresses. On 1ms.dog the link is shortened and a picture of the result is stored for the link preview in chat apps. After a full test, your browser also exchanges a few tiny messages with 1ms.dog's server in Tokyo to time the round trip there; that server keeps no logs.</p></div>
+    </section>
   </main>
 
   <footer class="foot">

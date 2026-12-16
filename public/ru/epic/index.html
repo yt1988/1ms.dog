@@ -51,7 +51,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"Как быстро работает Epic Games в вашей сети?","url":"https://1ms.dog/ru/epic/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Проверьте задержку до Epic Games прямо в браузере: 10 настоящих HTTPS-запросов к Epic Games — медиана, первое соединение и джиттер, а также ваш выходной IP и провайдер. Бесплатно, без регистрации.","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/ru/"},{"@type":"ListItem","position":2,"name":"Epic Games","item":"https://1ms.dog/ru/epic/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.5e607ea370.css">
+<link rel="stylesheet" href="/assets/app.0eb530beab.css">
 </head>
 <body>
 <div class="app">
@@ -121,6 +121,14 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/ru/"><span><b data-i="cta_h">А как остальные сервисы?</b><i data-i="cta_d">На главной проверяются сразу 40 сервисов, и видно, где именно тормозит.</i></span><span class="btn" data-i="cta_btn">Проверить все сервисы</span></a>
+    <section class="faq card" aria-labelledby="faqH">
+      <h2 id="faqH">Как это работает</h2>
+      <div class="qa"><h3>Как быстро работает Epic Games в вашей сети?</h3><p>Для сравнения на главной Epic Games проверяется вместе с другими сервисами из раздела «Игры»: Steam, PlayStation, Xbox, Nintendo. Epic Games работает через сеть Cloudflare, и замер заканчивается в ближайшем дата-центре Cloudflare. ChatGPT, Claude, Copilot, Grok, Zoom, Discord, npm, Cloudflare работают через ту же сеть: если они тоже тормозят, проблема в вашем маршруте до Cloudflare, а не в Epic Games.</p></div>
+      <div class="qa"><h3>Как измеряется задержка?</h3><p>Браузер открывает настоящее HTTPS-соединение с каждым сервисом. Первый запрос нужен только для установки соединения (DNS-запрос, рукопожатия TCP и TLS): он показывается отдельно и не учитывается. Затем по тому же соединению идут несколько замеряемых запросов, и мы показываем медиану. Это путь от устройства до ближайшего сервера и обратно — через Wi‑Fi, провайдера и прокси, если он есть: именно эту задержку ощущают приложения.</p></div>
+      <div class="qa"><h3>Почему это отличается от ping?</h3><p>Ping использует ICMP, который браузер отправить не может, а многие сети обрабатывают ICMP иначе, чем обычный трафик. Поэтому хороший пинг ещё не значит, что приложения работают быстро. Замер по HTTPS идёт тем же путём, что и ваши приложения. Цифры обычно на несколько миллисекунд выше пинга, потому что серверу нужно ответить на запрос.</p></div>
+      <div class="qa"><h3>Что значат скорости пса?</h3><p>Молния ≤ 30 мс: примерно тот же город. Рывок ≤ 80 мс: тот же регион. Рысца ≤ 150 мс: хватает почти для всего. Прогулка ≤ 300 мс: заметно в играх и звонках. Дрёма &gt; 300 мс: очень далеко или маршрут перегружен. Не вернулся: нет соединения за 5 секунд, значит, отсюда сервис недоступен. Меньше 2 мс — и появится легендарный пёс 1ms.</p></div>
+      <div class="qa"><h3>Мои данные куда-то отправляются?</h3><p>Ваши результаты нам не отправляются. Запросы для замера задержки идут напрямую из браузера к проверяемым сервисам. Чтобы узнать ваш выходной IP, браузер обращается к 1ms.dog, двум его собственным зондам (если настроены) и нескольким публичным сервисам проверки IP — они, конечно, видят ваш IP: так устроена любая проверка IP. Последний результат хранится только в этом браузере, чтобы показать изменения. Результат покидает браузер, только если вы им поделитесь или сообщите о проблеме. В ссылке, которой вы делитесь, есть страна и замеры, город и сеть — только если вы поставите галочку, и никогда нет IP-адресов. На 1ms.dog ссылка сокращается, а картинка с результатом сохраняется для превью ссылки в мессенджерах. После полного теста ваш браузер ещё обменивается несколькими крошечными сообщениями с сервером 1ms.dog в Токио, чтобы измерить время до него и обратно; этот сервер не ведёт журналов.</p></div>
+    </section>
   </main>
 
   <footer class="foot">

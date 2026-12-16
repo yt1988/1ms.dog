@@ -219,6 +219,17 @@ export async function build({ check = false } = {}) {
       const qa = [...(about ? [about] : []), ...docs.map(([q, a]) => [q, esc(a)])];
       const helpNav = qa.map(([q], i) => `<button type="button" role="tab" data-hq="${i}" aria-selected="${i === 0}">${esc(q)}</button>`).join("");
       const helpC = qa.map(([q, a], i) => `<article data-hqb="${i}"${i ? " hidden" : ""}><h3>${esc(q)}</h3><p>${a}</p></article>`).join("");
+      // a long-tail page reads as a page, not only as a result panel: its own facts and four general answers stay
+      // visible under the call to action, in the same words as the help dialog (a search visitor and a crawler read
+      // them without opening it): how latency is measured, why it differs from ping, what the speeds mean, where the
+      // data goes. The home page keeps the answers in the dialog only (30 KB HTML budget).
+      const FAQ_DOCS = [2, 3, 4, 5];
+      let faq = "";
+      if (s || g) {
+        const items = [...(about ? [about] : []), ...FAQ_DOCS.map(i => [docs[i][0], esc(docs[i][1])])];
+        faq = `<section class="faq card" aria-labelledby="faqH">\n      <h2 id="faqH">${esc(T("faq_h"))}</h2>\n      ` +
+          items.map(([q, a]) => `<div class="qa"><h3>${esc(q)}</h3><p>${a}</p></div>`).join("\n      ") + `\n    </section>`;
+      }
       const langOpts = langs.map(([l]) => `<option value="${l}"${l === lang ? " selected" : ""}>${esc(I[l].name)}</option>`).join("");
       const paths = Object.fromEntries(langs.map(([l, sl]) => [l, path(sl, sub)]));
       const data = { lang, paths, pack: defPack, spot: s ? s.id : null, set: g ? { kind: g.kind, id: g.id, name: gn } : null };
@@ -244,6 +255,7 @@ export async function build({ check = false } = {}) {
         .replace("{{h1}}", esc(h1)).replace("{{intro}}", intro).replace("{{uses}}", uses)
         .replace("{{cliCmd}}", esc(cliCmd))
         .replace("{{axis}}", axis).replace("{{groups}}", groups).replace("{{helpNav}}", helpNav).replace("{{helpC}}", helpC)
+        .replace("{{faq}}", faq)
         .replace(/\{\{a:(\w+)\}\}/g, (_, k) => esc(T(k))).replace("{{data}}", JSON.stringify(data).replace(/</g, "\\u003c"));
       if (/\{\{\w+\}\}/.test(html)) throw new Error("unfilled placeholder in " + path(slug, sub) + ": " + /\{\{\w+\}\}/.exec(html)[0]);
       pages.push({ file: (slug ? slug + "/" : "") + (sub ? sub + "/" : "") + "index.html", url, lang, sub, html, idx });

@@ -51,7 +51,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"Wie schnell ist PTT aus deinem Netz?","url":"https://1ms.dog/de/ptt/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Miss die Latenz zu PTT direkt im Browser: 10 echte HTTPS-Anfragen an PTT mit Median, erster Verbindung und Jitter, dazu deine Ausgangs-IP und dein Anbieter. Kostenlos, ohne Anmeldung.","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/de/"},{"@type":"ListItem","position":2,"name":"PTT","item":"https://1ms.dog/de/ptt/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.5e607ea370.css">
+<link rel="stylesheet" href="/assets/app.0eb530beab.css">
 </head>
 <body>
 <div class="app">
@@ -121,6 +121,14 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/de/"><span><b data-i="cta_h">Wie schnell ist der Rest?</b><i data-i="cta_d">Die Startseite testet 40 Dienste auf einmal und sagt dir, wo es hakt.</i></span><span class="btn" data-i="cta_btn">Alle Dienste testen</span></a>
+    <section class="faq card" aria-labelledby="faqH">
+      <h2 id="faqH">So funktioniert’s</h2>
+      <div class="qa"><h3>Wie schnell ist PTT aus deinem Netz?</h3><p>Zum Vergleich testet die Startseite PTT zusammen mit den anderen Diensten der Kategorie Lokale Favoriten: Yahoo Kimo, LINE, ETtoday.</p></div>
+      <div class="qa"><h3>Wie wird die Latenz gemessen?</h3><p>Dein Browser baut zu jedem Dienst eine echte HTTPS-Verbindung auf. Die erste Anfrage dient nur dem Verbindungsaufbau (DNS-Abfrage, TCP- und TLS-Handshake); sie wird getrennt angezeigt und nicht mitgezählt. Danach laufen über dieselbe Verbindung einige gemessene Anfragen, und wir zeigen den Median. Das ist der Weg von deinem Gerät zum nächsten Server und zurück, über WLAN, Anbieter und einen eventuellen Proxy: genau die Verzögerung, die deine Apps spüren.</p></div>
+      <div class="qa"><h3>Warum weicht das vom Ping ab?</h3><p>Ping nutzt ICMP, das Browser nicht senden können, und viele Netze behandeln ICMP anders als normalen Verkehr. Ein guter Ping heißt also nicht immer, dass Apps schnell sind. Die HTTPS-Messung nimmt denselben Weg wie deine Apps. Die Werte liegen meist ein paar Millisekunden über dem Ping, weil der Server eine Anfrage beantworten muss.</p></div>
+      <div class="qa"><h3>Was bedeuten die Hunde-Tempos?</h3><p>Blitz ≤ 30 ms: etwa dieselbe Stadt. Sprint ≤ 80 ms: dieselbe Region. Trab ≤ 150 ms: reicht für fast alles. Spaziergang ≤ 300 ms: in Spielen und Anrufen spürbar. Nickerchen &gt; 300 ms: weit weg oder eine überlastete Strecke. Nicht zurück: keine Verbindung innerhalb von 5 Sekunden, der Dienst ist von hier also nicht erreichbar. Unter 2 ms erscheint der legendäre 1ms-Hund.</p></div>
+      <div class="qa"><h3>Werden meine Daten irgendwohin geschickt?</h3><p>Deine Ergebnisse werden nicht an uns geschickt. Die Latenz-Anfragen gehen direkt von deinem Browser zu den gemessenen Diensten. Um deine Ausgangs-IP zu finden, fragt dein Browser 1ms.dog, dessen zwei eigene Prüfserver (wenn eingerichtet) und einige öffentliche IP-Abfragedienste. Die sehen dabei deine IP, denn genau so funktioniert eine IP-Prüfung. Dein letztes Ergebnis bleibt in diesem Browser, um Änderungen zu zeigen. Ein Ergebnis verlässt deinen Browser nur, wenn du es teilst oder ein Problem meldest. Ein geteilter Link enthält Land und Messwerte, Stadt und Netz nur, wenn du das Kästchen ankreuzt, und nie IP-Adressen. Auf 1ms.dog wird der Link gekürzt und ein Bild des Ergebnisses für die Linkvorschau in Messengern gespeichert. Nach einem vollständigen Test tauscht dein Browser außerdem ein paar winzige Nachrichten mit dem Server von 1ms.dog in Tokio aus, um die Antwortzeit dorthin zu messen; dieser Server speichert keine Protokolle.</p></div>
+    </section>
   </main>
 
   <footer class="foot">

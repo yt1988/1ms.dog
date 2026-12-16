@@ -209,6 +209,38 @@ test("the status page: one per language, every service listed, its script and da
   assert.match(csp, /connect-src 'self' https:;/, "the CSP allows the page's measurements; the front Worker adds the echo origin");
 });
 
+test("long-tail pages show their key answers on the page, in the same words as the help dialog (#187)", async () => {
+  const en = (await import("../src/i18n/en.mjs")).default;
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const langOfSlug = new Map(LANGS.map(([l, s]) => [s, l]));
+  const docKeys = [2, 3, 4, 5];
+  const serviceIds = new Set([...SERVICES, ...Object.values(PACKS).flat()].map(x => x.id));
+  const seen = new Set();
+  let checked = 0;
+  for (const p of pages) {
+    const m = /^(?:([a-z-]+)\/)?(?:region\/([a-z]+)|([a-z0-9-]+))\/$/.exec(p);
+    if (!m) continue;                                   // home and status pages
+    const sub = m[2] ? "region/" + m[2] : m[3];
+    if (!m[2] && !serviceIds.has(sub) && !CATS.includes(sub)) continue;   // language homes and other non-long-tail pages
+    if (seen.has(sub)) continue;                        // one language per page kind is enough for the shape
+    seen.add(sub);
+    const slug = m[1] || "", lang = langOfSlug.get(slug) || "en";
+    const h = await page(p);
+    const block = /<section class="faq card" aria-labelledby="faqH">[\s\S]*?<\/section>/.exec(h);
+    assert.ok(block, p + ": no visible FAQ block");
+    const d = (await import(`../src/i18n/${lang}.mjs`)).default, docs = d.docs || en.docs;
+    for (const i of docKeys) {
+      assert.ok(block[0].includes(`<h3>${esc(docs[i][0])}</h3>`), p + ": FAQ misses question " + i);
+      assert.ok(block[0].includes(`<p>${esc(docs[i][1])}</p>`), p + ": FAQ misses answer " + i);
+    }
+    assert.match(block[0], /<h2 id="faqH">[^<]+<\/h2>/, p + ": FAQ heading");
+    checked++;
+  }
+  assert.ok(checked >= 20, "checked " + checked + " page kinds");
+  // the home page keeps its answers in the help dialog only: its HTML is at the 30 KB budget
+  assert.ok(!(await page("")).includes('class="faq'), "home page must not carry the visible FAQ block");
+});
+
 test("the built scripts parse in older browsers: no optional chaining or nullish coalescing (ES2019)", async () => {
   const dir = new URL("assets/", pub);
   for (const f of (await readdir(dir)).filter(f => /^(app|status|l\.[a-z-]+)\.[0-9a-f]+\.js$/.test(f))) {

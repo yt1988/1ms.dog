@@ -81,6 +81,19 @@ GitHub did:
   successful install that installed nothing. `/dl/latest/<file>` points at GitHub's own `latest/download/` (which
   needs no tag).
 
+## Long-tail pages: visible answers
+
+A service, category or region page tests one thing, so outside the result panel it was only the intro and a call to
+action: about 600 characters of visible text on `/zh-cn/chatgpt/` when Bing started sending traffic there
+(2026-12-15, 23 visits in a day). The help dialog already holds the answers, but a search visitor and a crawler
+don't open it. Since #187 item 2 (2026-12-16) every long-tail page (the `one,grp` variant) ends its `<main>` with
+a visible `<section class="faq card">` holding the page's own facts (peers, edge network) and four general
+questions from `docs` (how latency is measured, why it differs from ping, what the dog speeds mean, where the
+data goes), in the same words as the dialog. No new copy and no `FAQPage` markup: the strings are reused, so all
+10 languages stay in sync automatically, and the home page keeps the dialog only because its HTML is at the 30 KB
+budget. The largest long-tail page is 24.8 KB after the block; `npm test` pins the block, its four fixed answers
+and the home page's exemption.
+
 ## The status page
 
 - Same header and help dialog as every page. Its HTML is about 36 KB (84 rows plus the help), so its own budget is
