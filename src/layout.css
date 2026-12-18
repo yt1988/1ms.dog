@@ -12,6 +12,7 @@
 .ex .kind { font: 600 12px/18px var(--f-ui); padding: 0 7px; border-radius: 5px; white-space: nowrap; justify-self: start; }
 .ex .kind.local { background: color-mix(in srgb, var(--t1) 16%, transparent); color: var(--t1); }
 .ex .kind.proxy { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.ex .kind.unknown { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
 .ex .where { display: flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; overflow: hidden; }
 /* short of room, the network's name gives way first, then the place; its AS number always shows whole */
 .ex .where b { font-weight: 600; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }

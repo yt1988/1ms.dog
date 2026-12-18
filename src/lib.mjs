@@ -129,7 +129,8 @@ export const useStatus = (sg, good, ok) => sg.ok < sg.n / 2 ? "blocked" : sg.md 
 // Links before it put the result after #, and still open: #r=1|<time>|<pack>|<exits>|<results>, same fields.
 const enc = v => encodeURIComponent(String(v ?? "")).replace(/[.~!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
 export function encodeShare({ ts, pack, groups, res }) {
-  const ex = groups.map(g => [g.cc, g.city, g.org, g.asn || "", g.proxy ? "p" : "l"].map(enc).join("~")).join(",");
+  const flag = g => g.kind === "unknown" ? "u" : g.kind === "direct" ? "l" : g.kind === "proxy" ? "p" : g.proxy ? "p" : "l";
+  const ex = groups.map(g => [g.cc, g.city, g.org, g.asn || "", flag(g)].map(enc).join("~")).join(",");
   const rs = Object.entries(res).map(([id, m]) => id + ":" + (m == null ? "x" : Math.round(m * 10).toString(36))).join(",");
   return ["2", Math.floor(ts / 1000).toString(36), pack, ex, rs].join(".");
 }
@@ -139,7 +140,8 @@ export function parseShare(code, packs) {
   const dec = v => { try { return decodeURIComponent(v); } catch (e) { return ""; } };
   const groups = m[3] ? m[3].split(",").map(x => {
     const [cc, city, org, asn, k] = x.split("~").map(dec);
-    return { cc: /^[A-Z]{2}$/.test(cc) ? cc : "", city, org, asn: +asn || null, proxy: k === "p", ips: [], by: [] };
+    const kind = k === "u" ? "unknown" : k === "p" ? "proxy" : k === "l" ? "direct" : "";
+    return { cc: /^[A-Z]{2}$/.test(cc) ? cc : "", city, org, asn: +asn || null, proxy: k === "p", ...(kind ? { kind } : {}), ips: [], by: [] };
   }) : [];
   const res = {};
   // every entry must be whole: a link cut off inside one is broken, not a shorter result
@@ -200,7 +202,10 @@ export function diffShares(A, B, o) {
   return { groups, stats, uses };
 }
 // a side's exits in one line, as the exit list words them (no IPs: links never have them)
-export const exitsText = (groups, country, L) => groups.slice(0, 2).map(g => [[g.city, g.cc && country(g.cc)].filter(Boolean).join(", "), L(g.proxy ? "k_proxy" : "k_local"), g.org].filter(Boolean).join(" · ")).join(" / ");
+export const exitsText = (groups, country, L) => groups.slice(0, 2).map(g => {
+  const kind = g.kind || (g.proxy ? "proxy" : "direct");
+  return [[g.city, g.cc && country(g.cc)].filter(Boolean).join(", "), L(kind === "proxy" ? "k_proxy" : kind === "unknown" ? "k_unknown" : "k_local"), g.org].filter(Boolean).join(" · ");
+}).join(" / ");
 
 // This browser's own results (localStorage, never sent anywhere), newest first, as share codes with city and network:
 // "compare with your last result" and the visitor's own side of a compare link read them.

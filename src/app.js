@@ -448,7 +448,7 @@
       // which checks saw this exit: a small "!" after the network, hovering (or focusing) it shows the list
       const by = g.by.length ? `<span class="src" tabindex="0" role="img" aria-label="${esc(t("seen_by", { list: g.by.join(", ") }))}">!</span>` : "";
       const kind = g.kind || (g.proxy ? "proxy" : "direct");
-      const tag = kind === "unknown" ? "" : `<span class="kind ${kind === "proxy" ? "proxy" : "local"}">${esc(t(kind === "proxy" ? "k_proxy" : "k_local"))}</span>`;
+      const tag = `<span class="kind ${kind === "proxy" ? "proxy" : kind === "unknown" ? "unknown" : "local"}">${esc(t(kind === "proxy" ? "k_proxy" : kind === "unknown" ? "k_unknown" : "k_local"))}</span>`;
       return `<li class="ex">${tag}` +
         `<span class="where">${flag(g.cc)}<b>${esc(where || "?")}</b>${org ? `<span class="m">${org}</span>` : ""}${by}</span>` +
         `<span class="ips">${ips}</span></li>`;
@@ -1028,10 +1028,12 @@
       // exits, without IPs
       let y = eTop;
       for (const g of exits) {
-        const k = t(g.proxy ? "k_proxy" : "k_local");
+        const kind = g.kind || (g.proxy ? "proxy" : "direct");
+        const k = t(kind === "proxy" ? "k_proxy" : kind === "unknown" ? "k_unknown" : "k_local");
+        const col = kind === "proxy" ? C.warn : kind === "unknown" ? C.muted : C.c1;
         x.font = `600 18px ${F}`; const kw = x.measureText(k).width + 20;
-        x.fillStyle = (g.proxy ? C.warn : C.c1) + "30"; roundRect(x, P, y - 22, kw, 30, 7); x.fill();
-        x.fillStyle = g.proxy ? C.warn : C.c1; x.fillText(k, P + 10, y);
+        x.fillStyle = col + "30"; roundRect(x, P, y - 22, kw, 30, 7); x.fill();
+        x.fillStyle = col; x.fillText(k, P + 10, y);
         let xx = P + kw + 12;
         if (g.cc) { try { const f = await img(`/flags/${flagCode(g.cc)}.svg`); x.drawImage(f, xx, y - 19, 32, 24); xx += 42; } catch (e) {} }
         // the place in full (smaller if it must be), then the network: by its number alone if the name doesn't fit
