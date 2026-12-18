@@ -89,10 +89,32 @@ action: about 600 characters of visible text on `/zh-cn/chatgpt/` when Bing star
 don't open it. Since #187 item 2 (2026-12-16) every long-tail page (the `one,grp` variant) ends its `<main>` with
 a visible `<section class="faq card">` holding the page's own facts (peers, edge network) and four general
 questions from `docs` (how latency is measured, why it differs from ping, what the dog speeds mean, where the
-data goes), in the same words as the dialog. No new copy and no `FAQPage` markup: the strings are reused, so all
-10 languages stay in sync automatically, and the home page keeps the dialog only because its HTML is at the 30 KB
-budget. The largest long-tail page is 24.8 KB after the block; `npm test` pins the block, its four fixed answers
-and the home page's exemption.
+data goes), in the same words as the dialog. On group pages the result field comes before this block; a service
+page has no field, so the answers sit right under the call to action. No new copy and no `FAQPage` markup: the
+strings are reused, so all 10 languages stay in sync automatically, and the home page keeps the dialog only
+because its HTML is at the 30 KB budget. The largest long-tail page is 24.8 KB after the block; `npm test` pins
+the block, its four fixed answers and the home page's exemption.
+
+## Service favicons on field rows and service pages
+
+- The icons already downloaded for the status page (`/assets/svc/`, `scripts/icons.mjs`, by the brand's own domain;
+  the generic 16 px globe is refused) are reused as each service's favicon: before its name in every field row
+  (home, category, region and Telegram's parts) and before a service page's heading (2026-12-18). The row icons are
+  CSS `::before` backgrounds keyed by the row's existing id (`#t-<id>`) and the service page's `<body data-svc="<id>">`,
+  so no markup or image tags are added to the 30 KB HTML budget; the dynamically redrawn local-pack rows get the
+  same icon from CSS. Careem has no icon and keeps an empty 16 px so names line up; the five Telegram data-centre
+  rows use Telegram's icon. The name column widened from 100 to 112 px on field rows and 150 to 200 px on group
+  pages (120 px on phones) so the longest localized names still fit beside the icon.
+- The icon library was audited on 2026-12-18: Google's favicon cache served several stale or wrong assets (Bilibili's
+  old pink icon with a "WEB" ribbon, WeChat's old single speech bubble, Grab's old green app tile, Talabat's old
+  maroon app icon, Azure's Microsoft squares, and nothing for Careem). `scripts/icons.mjs` now maps the CDN-hosted
+  services (douyin, niconico, naver, lazada, grab, talabat) to their brand domain, and `SOURCE` pins the brand's
+  current artwork for those services: Bilibili's blue TV favicon, WeChat's two-bubble logo from wechat.com, Grab's
+  green wordmark from grab.com, Talabat's orange wordmark (kept in `scripts/icon-sources/talabat.svg` because
+  talabat.com blocks plain fetches), Careem's favicon, and Azure's blue A logo. WhatsApp's vector icon and larger
+  Shopee/TikTok artwork replace blurry 23–32 px copies. `SOURCE` icons are rendered to 64×64 transparent PNGs (wide
+  wordmarks are centred). The stale LINE icon entries and files were removed, and `npm test` checks every service has
+  an icon file and a CSS rule.
 
 ## The status page
 

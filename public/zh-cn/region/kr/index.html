@@ -54,7 +54,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"从你的网络访问韩国常用网站有多快？","url":"https://1ms.dog/zh-cn/region/kr/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"测 NAVER、Kakao、Coupang、Daum 这些韩国常用网站的延迟：在浏览器里逐个发 HTTPS 往返，用中位数和出口 IP 分清是线路还是站点。","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/zh-cn/"},{"@type":"ListItem","position":2,"name":"韩国常用网站","item":"https://1ms.dog/zh-cn/region/kr/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.0eb530beab.css">
+<link rel="stylesheet" href="/assets/app.209c264f0d.css">
 </head>
 <body>
 <div class="app">
@@ -123,18 +123,18 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/zh-cn/"><span><b data-i="cta_h">其他服务快不快？</b><i data-i="cta_d">首页一次测 40 个常用服务，还会告诉你慢在哪一边。</i></span><span class="btn" data-i="cta_btn">测全部服务</span></a>
-    <section class="faq card" aria-labelledby="faqH">
-      <h2 id="faqH">原理和常见问题</h2>
-      <div class="qa"><h3>延迟是怎么测的？</h3><p>你的浏览器会和每个服务建立一条真实的 HTTPS 连接。第一次请求只用来建立连接（查 DNS、TCP 握手、TLS 加密握手），单独显示，不算进结果；之后在这条连接上再发几次请求计时，取中位数。所以你看到的，是从你的设备经过 Wi‑Fi、运营商和代理，到这个服务最近一台服务器的一次往返，也就是你平时用 App 时实际感受到的延迟。</p></div>
-      <div class="qa"><h3>为什么和 ping 的结果不一样？</h3><p>ping 用的是 ICMP 协议，浏览器发不了；而且很多网络对 ICMP 的处理和普通流量不同，ping 快不代表用起来快。HTTPS 计时和你平时用的 App 走同一条路。数字通常比 ping 高几毫秒，因为服务器要多处理一次请求。</p></div>
-      <div class="qa"><h3>狗狗的速度等级是什么意思？</h3><p>闪电狗 ≤ 30 ms：相当于同城。飞奔 ≤ 80 ms：同一地区。小跑 ≤ 150 ms：几乎干什么都够用。散步 ≤ 300 ms：打游戏、视频通话会觉得慢。趴窝 &gt; 300 ms：离得太远，或者线路拥堵。没叼回来：5 秒内没连上，说明从这里访问不了。低于 2 ms，会解锁传说中的 1ms 神犬。</p></div>
-      <div class="qa"><h3>我的数据会被发到哪里？</h3><p>测速结果不会发给我们。延迟测试的请求都由你的浏览器直接发给被测的服务；查出口 IP 时，浏览器会去问 1ms.dog、它自己配置的两台探针（配置了才请求）和几个公开的 IP 检测服务，它们自然会看到你的 IP，这本来就是查 IP 的方式。上次的结果只存在你的浏览器里，用来告诉你网络有没有变化。只有你点了分享或报告问题，结果才会离开浏览器：分享链接里带着国家和延迟，勾选后才加上城市和运营商，从不包含 IP 地址；在 1ms.dog 上，链接会被缩短，并保存一张结果卡片，作为聊天软件里的链接预览。完整测试结束后，你的浏览器还会和 1ms.dog 在东京的服务器互发几条很小的消息，测一下到那里的往返时间；那台服务器不记日志。</p></div>
-    </section>
     <section class="field card" aria-label="各服务延迟">
       <div class="axis" aria-hidden="true"><span class="c1"><i></i><b>闪电狗</b>≤ 30 ms</span><span class="c2"><i></i><b>飞奔</b>≤ 80 ms</span><span class="c3"><i></i><b>小跑</b>≤ 150 ms</span><span class="c4"><i></i><b>散步</b>≤ 300 ms</span><span class="c5"><i></i><b>趴窝</b>> 300 ms</span><span class="cx"><i></i><b>没叼回来</b></span></div>
       <div class="groups" id="groups">
 <div class="grp solo"><h2>韩国常用网站</h2><ul><li class="row" id="t-naver"><a class="nm" href="/zh-cn/naver/">NAVER</a><span class="trk"><i class="tail"></i><i class="b"></i></span><b class="ms">–</b></li><li class="row" id="t-kakao"><a class="nm" href="/zh-cn/kakao/">Kakao</a><span class="trk"><i class="tail"></i><i class="b"></i></span><b class="ms">–</b></li><li class="row" id="t-coupang"><a class="nm" href="/zh-cn/coupang/">Coupang</a><span class="trk"><i class="tail"></i><i class="b"></i></span><b class="ms">–</b></li><li class="row" id="t-daum"><a class="nm" href="/zh-cn/daum/">Daum</a><span class="trk"><i class="tail"></i><i class="b"></i></span><b class="ms">–</b></li></ul><div class="scale" aria-hidden="true"><span style="left:33.8%">30</span><span style="left:52.3%">80</span><span style="left:64.2%">150</span><span style="left:77.3%">300 ms</span></div></div>
       </div>
+    </section>
+<section class="faq card" aria-labelledby="faqH">
+      <h2 id="faqH">原理和常见问题</h2>
+      <div class="qa"><h3>延迟是怎么测的？</h3><p>你的浏览器会和每个服务建立一条真实的 HTTPS 连接。第一次请求只用来建立连接（查 DNS、TCP 握手、TLS 加密握手），单独显示，不算进结果；之后在这条连接上再发几次请求计时，取中位数。所以你看到的，是从你的设备经过 Wi‑Fi、运营商和代理，到这个服务最近一台服务器的一次往返，也就是你平时用 App 时实际感受到的延迟。</p></div>
+      <div class="qa"><h3>为什么和 ping 的结果不一样？</h3><p>ping 用的是 ICMP 协议，浏览器发不了；而且很多网络对 ICMP 的处理和普通流量不同，ping 快不代表用起来快。HTTPS 计时和你平时用的 App 走同一条路。数字通常比 ping 高几毫秒，因为服务器要多处理一次请求。</p></div>
+      <div class="qa"><h3>狗狗的速度等级是什么意思？</h3><p>闪电狗 ≤ 30 ms：相当于同城。飞奔 ≤ 80 ms：同一地区。小跑 ≤ 150 ms：几乎干什么都够用。散步 ≤ 300 ms：打游戏、视频通话会觉得慢。趴窝 &gt; 300 ms：离得太远，或者线路拥堵。没叼回来：5 秒内没连上，说明从这里访问不了。低于 2 ms，会解锁传说中的 1ms 神犬。</p></div>
+      <div class="qa"><h3>我的数据会被发到哪里？</h3><p>测速结果不会发给我们。延迟测试的请求都由你的浏览器直接发给被测的服务；查出口 IP 时，浏览器会去问 1ms.dog、它自己配置的两台探针（配置了才请求）和几个公开的 IP 检测服务，它们自然会看到你的 IP，这本来就是查 IP 的方式。上次的结果只存在你的浏览器里，用来告诉你网络有没有变化。只有你点了分享或报告问题，结果才会离开浏览器：分享链接里带着国家和延迟，勾选后才加上城市和运营商，从不包含 IP 地址；在 1ms.dog 上，链接会被缩短，并保存一张结果卡片，作为聊天软件里的链接预览。完整测试结束后，你的浏览器还会和 1ms.dog 在东京的服务器互发几条很小的消息，测一下到那里的往返时间；那台服务器不记日志。</p></div>
     </section>
   </main>
 

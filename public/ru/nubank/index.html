@@ -51,9 +51,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"Как быстро работает Nubank в вашей сети?","url":"https://1ms.dog/ru/nubank/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Проверьте задержку до Nubank прямо в браузере: 10 настоящих HTTPS-запросов к Nubank — медиана, первое соединение и джиттер, а также ваш выходной IP и провайдер. Бесплатно, без регистрации.","inLanguage":"ru","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/ru/"},{"@type":"ListItem","position":2,"name":"Nubank","item":"https://1ms.dog/ru/nubank/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.0eb530beab.css">
+<link rel="stylesheet" href="/assets/app.209c264f0d.css">
 </head>
-<body>
+<body data-svc="nubank">
 <div class="app">
   <header class="top">
     <a class="brand" href="/ru/" aria-label="1ms.dog">
@@ -121,7 +121,7 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/ru/"><span><b data-i="cta_h">А как остальные сервисы?</b><i data-i="cta_d">На главной проверяются сразу 40 сервисов, и видно, где именно тормозит.</i></span><span class="btn" data-i="cta_btn">Проверить все сервисы</span></a>
-    <section class="faq card" aria-labelledby="faqH">
+<section class="faq card" aria-labelledby="faqH">
       <h2 id="faqH">Как это работает</h2>
       <div class="qa"><h3>Как быстро работает Nubank в вашей сети?</h3><p>Для сравнения на главной Nubank проверяется вместе с другими сервисами из раздела «Местные сервисы»: Mercado Libre, Globo, iFood.</p></div>
       <div class="qa"><h3>Как измеряется задержка?</h3><p>Браузер открывает настоящее HTTPS-соединение с каждым сервисом. Первый запрос нужен только для установки соединения (DNS-запрос, рукопожатия TCP и TLS): он показывается отдельно и не учитывается. Затем по тому же соединению идут несколько замеряемых запросов, и мы показываем медиану. Это путь от устройства до ближайшего сервера и обратно — через Wi‑Fi, провайдера и прокси, если он есть: именно эту задержку ощущают приложения.</p></div>

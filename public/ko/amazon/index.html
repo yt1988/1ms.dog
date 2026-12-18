@@ -51,9 +51,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"내 네트워크에서 Amazon은 얼마나 빠를까?","url":"https://1ms.dog/ko/amazon/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"내 브라우저에서 Amazon 지연 시간을 측정하세요. Amazon까지 실제 HTTPS 왕복을 10번 재서 중앙값, 첫 연결 시간, 지터와 내 출구 IP, 통신사를 보여 줘요. 무료, 가입 필요 없음.","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/ko/"},{"@type":"ListItem","position":2,"name":"Amazon","item":"https://1ms.dog/ko/amazon/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.0eb530beab.css">
+<link rel="stylesheet" href="/assets/app.209c264f0d.css">
 </head>
-<body>
+<body data-svc="amazon">
 <div class="app">
   <header class="top">
     <a class="brand" href="/ko/" aria-label="1ms.dog">
@@ -121,7 +121,7 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/ko/"><span><b data-i="cta_h">다른 서비스는 어떨까요?</b><i data-i="cta_d">홈에서는 서비스 40개를 한 번에 측정하고, 어디서 느려지는지 알려 줘요.</i></span><span class="btn" data-i="cta_btn">전체 서비스 측정</span></a>
-    <section class="faq card" aria-labelledby="faqH">
+<section class="faq card" aria-labelledby="faqH">
       <h2 id="faqH">작동 방식과 자주 묻는 질문</h2>
       <div class="qa"><h3>내 네트워크에서 Amazon은 얼마나 빠를까?</h3><p>비교해 보고 싶다면 홈에서 Amazon과 다른 자주 쓰는 사이트 서비스를 함께 측정할 수 있어요: Google, Apple, Microsoft, Wikipedia, Zoom. Amazon은 Amazon CloudFront 네트워크를 통해 제공되고, 왕복의 끝은 가장 가까운 Amazon CloudFront 데이터센터예요. Hugging Face, Amazon CloudFront도 같은 네트워크를 써요. 이들도 느리다면 문제는 Amazon이 아니라 Amazon CloudFront까지의 경로예요.</p></div>
       <div class="qa"><h3>지연 시간은 어떻게 재나요?</h3><p>브라우저가 각 서비스와 실제 HTTPS 연결을 열어요. 첫 요청은 연결 준비(DNS 조회, TCP와 TLS 핸드셰이크)에만 쓰고, 따로 보여 줄 뿐 결과에는 넣지 않아요. 그다음 같은 연결로 몇 번 더 재서 중앙값을 보여 줘요. 즉 기기에서 Wi‑Fi, 통신사, 프록시를 거쳐 서비스의 가장 가까운 서버까지 왕복하는 시간이고, 앱을 쓸 때 실제로 느끼는 지연과 같아요.</p></div>

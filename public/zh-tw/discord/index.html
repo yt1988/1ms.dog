@@ -51,9 +51,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"從你的網路連 Discord 有多快？","url":"https://1ms.dog/zh-tw/discord/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"在瀏覽器裡測 Discord 的真實延遲：連續測 10 次到 Discord 的 HTTPS 往返，給出中位延遲、首次連線時間和抖動，同時顯示你的出口 IP 和電信業者。免費，免註冊。","inLanguage":"zh-TW","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/zh-tw/"},{"@type":"ListItem","position":2,"name":"Discord","item":"https://1ms.dog/zh-tw/discord/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.0eb530beab.css">
+<link rel="stylesheet" href="/assets/app.209c264f0d.css">
 </head>
-<body>
+<body data-svc="discord">
 <div class="app">
   <header class="top">
     <a class="brand" href="/zh-tw/" aria-label="1ms.dog">
@@ -121,7 +121,7 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/zh-tw/"><span><b data-i="cta_h">其他服務快不快？</b><i data-i="cta_d">首頁一次測 40 個常用服務，還會告訴你慢在哪一邊。</i></span><span class="btn" data-i="cta_btn">測全部服務</span></a>
-    <section class="faq card" aria-labelledby="faqH">
+<section class="faq card" aria-labelledby="faqH">
       <h2 id="faqH">原理與常見問題</h2>
       <div class="qa"><h3>從你的網路連 Discord 有多快？</h3><p>想比較的話，首頁會把 Discord 和其他社群與聊天服務一起測：X、Instagram、Facebook、WhatsApp、Telegram、Reddit。 Discord 用的是 Cloudflare 的網路，往返的終點是離你最近的 Cloudflare 節點。ChatGPT、Claude、Copilot、Grok、Zoom、npm、Epic Games、Cloudflare 也在同一個網路上：如果它們也慢，問題出在你到 Cloudflare 的線路，不在 Discord。</p></div>
       <div class="qa"><h3>延遲是怎麼測的？</h3><p>你的瀏覽器會和每個服務建立一條真實的 HTTPS 連線。第一次請求只用來建立連線（查詢 DNS、TCP 交握、TLS 加密交握），會分開顯示，不算進結果；接著在同一條連線上再送幾次請求計時，取中位數。所以你看到的，是從你的裝置經過 Wi‑Fi、電信業者和代理，到這個服務最近一台伺服器的一次往返，也就是你平常用 App 時實際感受到的延遲。</p></div>

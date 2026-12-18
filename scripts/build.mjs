@@ -66,6 +66,8 @@ export async function build({ check = false } = {}) {
   const I = await loadI18n(), en = I.en;
   const langs = LANGS.filter(([l]) => I[l]);
   const tpl = await readFile(new URL("page.html", src), "utf8");
+  // each service's icon, downloaded once by scripts/icons.mjs into public/assets/svc/ (none: the space stays empty)
+  const ICONS = JSON.parse(await readFile(new URL("icons.json", src), "utf8"));
 
   const svc = { list: SERVICES.map(({ via, origin, ...s }) => s), packs: PACKS, packOf: PACK_OF, scale: SCALE, cats: CATS, uses: USES, subs: SUBS, tgDcOf: TG_DC_OF, unlock: UNLOCK };
   // src/lib.mjs (the pure logic the tests import) and the vendored egress core go inside the app's scope, at its
@@ -79,7 +81,11 @@ export async function build({ check = false } = {}) {
   // the lanes are colored by speed zone, at the same log-scale positions the page puts the balls
   const pct = ms => (pos(ms) * 100).toFixed(1) + "%", Z = ZONES.map(pct);
   const bands = `linear-gradient(90deg, var(--t1) 0 ${Z[0]}, var(--t2) ${Z[0]} ${Z[1]}, var(--t3) ${Z[1]} ${Z[2]}, var(--t4) ${Z[2]} ${Z[3]}, var(--t5) ${Z[3]} 100%)`;
-  const cssFull = (await Promise.all(["fonts.css", "base.css", "style.css", "layout.css"].map(f => readFile(new URL(f, src), "utf8")))).join("\n") + `\n.field, .slane { --bands: ${bands}; }\n`;
+  const cssFull = (await Promise.all(["fonts.css", "base.css", "style.css", "layout.css"].map(f => readFile(new URL(f, src), "utf8")))).join("\n") + `\n.field, .slane { --bands: ${bands}; }\n` +
+    // each service's favicon before its name in the field rows and before a service page's heading, keyed by the row id
+    // and the page's data-svc attribute (see layout.css): CSS keeps the HTML under the 30 KB budget
+    Object.entries(ICONS).map(([id, f]) => `#t-${id} .nm::before,body[data-svc="${id}"] .hero h1::before { background-image: url("/assets/svc/${f}"); }`).join("\n") + "\n" +
+    (ICONS.telegram ? [1, 2, 3, 4, 5].map(n => `#t-tg-dc${n} .nm::before { background-image: url("/assets/svc/${ICONS.telegram}"); }`).join("\n") + "\n" : "");
   // minified with esbuild (pinned version, so the output, and its hash, only changes when the source does)
   const js = (await transform(appFull, { loader: "js", minify: true, target: TARGET, legalComments: "none" })).code;
   const css = (await transform(cssFull, { loader: "css", minify: true, legalComments: "none" })).code;
@@ -249,6 +255,7 @@ export async function build({ check = false } = {}) {
         .replace(/(<(\w+)\b[^>]*\sdata-i="(\w+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, k, inner, close) => open + esc(T(k)) + close)
         .replace("{{waitText}}", esc(s ? fill(T("v_one_wait"), { s: sn(s) }) : g ? fill(T("v_grp_wait"), { g: gn }) : T("v_wait"))).replace("{{sitemap}}", sitemapNav).replace("{{autoOn}}", s || g ? " checked" : "")
         .replace("{{lang}}", lang).replace("{{pathsAttr}}", jsonAttr(paths)).replace("{{rootAttr}}", slug || sub ? "" : " data-root")
+        .replace("{{bodyAttr}}", s && ICONS[s.id] ? ` data-svc="${s.id}"` : "")
         .replace("{{prepaint}}", PREPAINT).replace("{{head}}", head).replace("{{css}}", cssName).replace("{{js}}", jsName).replace("{{strings}}", sName)
         .split("{{homeHref}}").join(path(slug, "")).replace("{{langOpts}}", langOpts)
         // the exit list links to EgressLens (which IP each site sees), in the same language
@@ -270,8 +277,6 @@ export async function build({ check = false } = {}) {
   const stName = `status.${hash(stJs)}.js`;
   stringFiles["assets/" + stName] = stJs;
   // the header and the help dialog are the home page's own (src/page.html), so the controls sit where they do on every page
-  // each service's icon, downloaded once by scripts/icons.mjs into public/assets/svc/ (none: the space stays empty)
-  const ICONS = JSON.parse(await readFile(new URL("icons.json", src), "utf8"));
   const stIcon = id => ICONS[id] ? `<img src="/assets/svc/${ICONS[id]}" width="16" height="16" alt="" loading="lazy">` : `<i></i>`;
   const stHeader = /<header class="top">[\s\S]*?<\/header>/.exec(tpl)[0], stHelp = /<div class="scrim" id="help" hidden>[\s\S]*?\n<\/div>\n/.exec(tpl)[0];
   const stGroups = [...CATS.map(c => ["cat_" + c, SERVICES.filter(x => x.cat === c)]), ...Object.keys(PACKS).map(p => ["pk_" + p, PACKS[p], p])];

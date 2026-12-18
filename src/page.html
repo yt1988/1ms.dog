@@ -9,7 +9,7 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/{{css}}">
 </head>
-<body>
+<body{{bodyAttr}}>
 <div class="app">
   <header class="top">
     <a class="brand" href="{{homeHref}}" aria-label="1ms.dog">
@@ -112,7 +112,6 @@
 <!--v:one,grp-->
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="{{homeHref}}"><span><b data-i="cta_h"></b><i data-i="cta_d"></i></span><span class="btn" data-i="cta_btn"></span></a>
-    {{faq}}
 <!--/v-->
 <!--v:full,grp,sub-->
     <section class="field card" aria-label="{{a:a_field}}">
@@ -122,6 +121,7 @@
       </div>
     </section>
 <!--/v-->
+{{faq}}
   </main>
 
   <footer class="foot">

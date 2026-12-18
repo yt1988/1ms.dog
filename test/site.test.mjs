@@ -241,6 +241,34 @@ test("long-tail pages show their key answers on the page, in the same words as t
   assert.ok(!(await page("")).includes('class="faq'), "home page must not carry the visible FAQ block");
 });
 
+test("every service row and service page carries its favicon, and group results come before the FAQ (#)", async () => {
+  const icons = JSON.parse(await readFile(new URL("../src/icons.json", import.meta.url), "utf8"));
+  const serviceIds = [...new Set([...SERVICES, ...Object.values(PACKS).flat()].map(x => x.id))];
+  assert.deepEqual(Object.keys(icons).sort(), serviceIds.sort(), "every service, and only a current service, has an icon");
+  const home = await page("");
+  const href = /<link rel="stylesheet" href="(\/assets\/app\.[0-9a-f]+\.css)">/.exec(home)[1];
+  const css = await readFile(new URL(href.slice(1), pub), "utf8");
+  for (const [id, f] of Object.entries(icons)) {
+    assert.ok(await readFile(new URL("assets/svc/" + f, pub)).catch(() => null), "missing icon file " + f);
+    assert.ok(css.includes(`#t-${id} .nm:before`), "no row icon rule for " + id);
+    assert.ok(css.includes(`body[data-svc=${id}] .hero h1:before`), "no heading icon rule for " + id);
+    assert.ok(css.includes(`/assets/svc/${f}`), "icon file not referenced: " + f);
+  }
+  assert.ok(css.includes('.row .nm:before{content:""'), "the base row icon slot is missing");
+  assert.ok(css.includes("body[data-svc] .hero h1:before{content:\"\""), "the heading icon slot is missing");
+  for (const n of [1, 2, 3, 4, 5]) assert.ok(css.includes(`#t-tg-dc${n} .nm:before`), "Telegram part icon missing: " + n);
+  for (const [lang, slug] of LANGS) {
+    const pre = slug ? slug + "/" : "";
+    assert.match(await page(pre + "chatgpt/"), /<body data-svc="chatgpt">/, lang + ": service page has no data-svc");
+    assert.match(await page(pre + "careem/"), /<body data-svc="careem">/, lang + "/careem/: service page has no data-svc");
+    const grp = await page(pre + "ai/");
+    assert.ok(grp.indexOf('<section class="field card"') >= 0 &&
+      grp.indexOf('<section class="field card"') < grp.indexOf('<section class="faq card"'), lang + "/ai/: the result field must come before the FAQ");
+    const one = await page(pre + "chatgpt/");
+    assert.ok(one.indexOf('class="cta card"') < one.indexOf('<section class="faq card"'), lang + "/chatgpt/: the FAQ must come after the call to action");
+  }
+});
+
 test("the built scripts parse in older browsers: no optional chaining or nullish coalescing (ES2019)", async () => {
   const dir = new URL("assets/", pub);
   for (const f of (await readdir(dir)).filter(f => /^(app|status|l\.[a-z-]+)\.[0-9a-f]+\.js$/.test(f))) {

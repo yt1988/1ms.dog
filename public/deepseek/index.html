@@ -51,9 +51,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"How fast is DeepSeek from your network?","url":"https://1ms.dog/deepseek/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Test DeepSeek latency from your own browser: 10 real HTTPS round trips to DeepSeek with the median, first connection time and jitter, plus your exit IP and ISP. Free, no sign-up.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/"},{"@type":"ListItem","position":2,"name":"DeepSeek","item":"https://1ms.dog/deepseek/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.0eb530beab.css">
+<link rel="stylesheet" href="/assets/app.209c264f0d.css">
 </head>
-<body>
+<body data-svc="deepseek">
 <div class="app">
   <header class="top">
     <a class="brand" href="/" aria-label="1ms.dog">
@@ -121,7 +121,7 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/"><span><b data-i="cta_h">How fast is everything else?</b><i data-i="cta_d">The home page tests 40 services at once and tells you where the slowdown is.</i></span><span class="btn" data-i="cta_btn">Test all services</span></a>
-    <section class="faq card" aria-labelledby="faqH">
+<section class="faq card" aria-labelledby="faqH">
       <h2 id="faqH">How it works</h2>
       <div class="qa"><h3>How fast is DeepSeek from your network?</h3><p>To compare, the home page tests DeepSeek together with the other AI services: ChatGPT, Claude, Gemini, Copilot, Grok.</p></div>
       <div class="qa"><h3>How is latency measured?</h3><p>Your browser opens a real HTTPS connection to each service. The first request only sets up the connection (DNS lookup, TCP and TLS handshakes); it's shown separately and not counted. Then the same connection is reused for a few timed requests, and we show the median. So you see one round trip from your device to the service's nearest server, through your Wi-Fi, provider and any proxy: the delay your apps actually feel.</p></div>

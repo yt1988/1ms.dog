@@ -51,9 +51,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"¿Qué tan rápido es Kakao desde tu red?","url":"https://1ms.dog/es/kakao/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Mide la latencia de Kakao desde tu navegador: 10 viajes HTTPS reales a Kakao, con la mediana, la primera conexión y el jitter, más tu IP de salida y tu proveedor. Gratis, sin registro.","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/es/"},{"@type":"ListItem","position":2,"name":"Kakao","item":"https://1ms.dog/es/kakao/"}]}]}</script>
 <link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.0eb530beab.css">
+<link rel="stylesheet" href="/assets/app.209c264f0d.css">
 </head>
-<body>
+<body data-svc="kakao">
 <div class="app">
   <header class="top">
     <a class="brand" href="/es/" aria-label="1ms.dog">
@@ -121,7 +121,7 @@
 
     <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
     <a class="cta card" href="/es/"><span><b data-i="cta_h">¿Y el resto de servicios?</b><i data-i="cta_d">La página principal mide 40 servicios a la vez y te dice dónde está la lentitud.</i></span><span class="btn" data-i="cta_btn">Medir todos los servicios</span></a>
-    <section class="faq card" aria-labelledby="faqH">
+<section class="faq card" aria-labelledby="faqH">
       <h2 id="faqH">Cómo funciona</h2>
       <div class="qa"><h3>¿Qué tan rápido es Kakao desde tu red?</h3><p>Para comparar, la página principal mide Kakao junto con los demás servicios de Favoritos locales: NAVER, Coupang, Daum.</p></div>
       <div class="qa"><h3>¿Cómo se mide la latencia?</h3><p>Tu navegador abre una conexión HTTPS real con cada servicio. La primera petición solo prepara la conexión (consulta DNS y saludos TCP y TLS); se muestra aparte y no cuenta. Luego se reutiliza la misma conexión para varias peticiones cronometradas y mostramos la mediana. Es la ida y vuelta de tu dispositivo al servidor más cercano, por tu Wi-Fi, tu proveedor y cualquier proxy: el retraso que de verdad notan tus apps.</p></div>

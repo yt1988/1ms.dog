@@ -152,8 +152,13 @@ button.use:hover, button.use[aria-pressed="true"] { background: var(--soft); col
 .grp ul { list-style: none; margin: 0; padding: 0; }
 /* rows carry their own side padding (outset by the same margin), so a highlight is a plain background that neither
    moves anything nor spills onto the next row */
-.row { display: grid; grid-template-columns: 100px minmax(0, 1fr) 64px; align-items: center; gap: 8px; height: 24px; font-size: 12.5px; margin: 0 -6px; padding: 0 6px; border-radius: 6px; }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; align-items: center; gap: 8px; height: 24px; font-size: 12.5px; margin: 0 -6px; padding: 0 6px; border-radius: 6px; }
 .row .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); text-decoration: none; }
+/* the service's favicon, from /assets/svc/ (the status page's icons), before its name in every field row and before
+   a service page's heading. The rows are keyed by their existing id and the pictures come from CSS, so the HTML stays
+   under its 30 KB budget; a service without an icon (Careem) keeps the empty 16px so the names line up. */
+.row .nm::before { content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; border-radius: 3px; background-position: center; background-repeat: no-repeat; background-size: contain; }
+body[data-svc] .hero h1::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; border-radius: .18em; background-position: center; background-repeat: no-repeat; background-size: contain; }
 /* each name opens that service's own test page */
 a.nm:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .row .trk { position: relative; height: 14px; }
@@ -332,14 +337,14 @@ svg.gh-ic[viewBox] { width: 15px; height: 15px; fill: currentColor; stroke: none
 
 /* group page: its one list spans the full width, with the zone limits marked under the lanes */
 .groups:has(.solo) { columns: auto; }
-.grp.solo .row { grid-template-columns: 150px minmax(0, 1fr) 70px; height: 32px; font-size: 14px; gap: 14px; }
+.grp.solo .row { grid-template-columns: 200px minmax(0, 1fr) 70px; height: 32px; font-size: 14px; gap: 14px; }
 .grp.solo .row .ms { font-size: 14px; }
-.grp.solo .scale { position: relative; height: 18px; margin: 4px calc(70px + 14px) 0 calc(150px + 14px); font: 12px var(--f-num); color: var(--muted); }
+.grp.solo .scale { position: relative; height: 18px; margin: 4px calc(70px + 14px) 0 calc(200px + 14px); font: 12px var(--f-num); color: var(--muted); }
 .grp.solo .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .grp.solo .scale span::before { content: ""; position: absolute; left: 50%; top: -6px; height: 4px; border-left: 1px solid var(--line); }
 @media (max-width: 720px) {
-  .grp.solo .row { grid-template-columns: 96px minmax(0, 1fr) 70px; gap: 8px; font-size: 13px; }
-  .grp.solo .scale { margin: 4px calc(70px + 8px) 0 calc(96px + 8px); }
+  .grp.solo .row { grid-template-columns: 120px minmax(0, 1fr) 70px; gap: 8px; font-size: 13px; }
+  .grp.solo .scale { margin: 4px calc(70px + 8px) 0 calc(120px + 8px); }
 }
 /* Telegram's data center, next to its name; hover lists why that one */
 .row .nm .dc { margin-left: 4px; padding: 0 3px; border-radius: 4px; font: 600 12px/16px var(--f-num); vertical-align: 1px; background: color-mix(in srgb, var(--fg) 9%, transparent); color: var(--muted); cursor: help; outline: none; }
