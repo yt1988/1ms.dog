@@ -100,7 +100,7 @@ export default {
 
   ipqs_t: "看看這個 IP 乾不乾淨",
 
-  asn_t: "查這個網路（AS）", l_v6: "完整測一次 IPv6", l_v6_none: "沒查到 IPv6，測一下", l_who: "網站還能看到你哪些資訊", l_speed: "測下載和上傳速度", l_check: "做一次完整健檢", l_ai: "{s} 看到的是哪個 IP",
+  asn_t: "查這個網路（AS）", l_v6: "完整測一次 IPv6", l_v6_none: "沒查到 IPv6，測一下", l_who: "網站還能看到你哪些資訊", l_speed: "測下載和上傳速度", l_check: "做一次完整健檢", l_ai: "{s} 看到的是哪個 IP", l_unlock: "看看這條線路能用哪些 AI 和串流服務",
   // the command-line tool's card and dialog (home page)
   cli_h: "在伺服器上也能測",
   cli_sub: "在 VPS、Linux 主機或路由器上執行這行指令，用真實的 HTTPS 連線測同樣的服務、給出同樣的結論，最後印出一個結果連結，可以在這裡打開。",

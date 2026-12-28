@@ -76,16 +76,21 @@ export async function build({ check = false } = {}) {
   const lib = (await readFile(new URL("lib.mjs", src), "utf8")).replace(/^export /gm, "").replace(/^import .*;\n/gm, "");
   const appSrc = await readFile(new URL("app.js", src), "utf8");
   if (!appSrc.includes("/* @lib */")) throw new Error("src/app.js has no /* @lib */ marker");
-  const appFull = `const SVC = ${JSON.stringify(svc)};\n` + appSrc.replace("/* @lib */", () => core + "\n" + lib);
-  new Function(appFull);                                                // must parse
   // the lanes are colored by speed zone, at the same log-scale positions the page puts the balls
   const pct = ms => (pos(ms) * 100).toFixed(1) + "%", Z = ZONES.map(pct);
   const bands = `linear-gradient(90deg, var(--t1) 0 ${Z[0]}, var(--t2) ${Z[0]} ${Z[1]}, var(--t3) ${Z[1]} ${Z[2]}, var(--t4) ${Z[2]} ${Z[3]}, var(--t5) ${Z[3]} 100%)`;
-  const cssFull = (await Promise.all(["fonts.css", "base.css", "style.css", "layout.css"].map(f => readFile(new URL(f, src), "utf8")))).join("\n") + `\n.field, .slane { --bands: ${bands}; }\n` +
-    // each service's favicon before its name in the field rows and before a service page's heading, keyed by the row id
-    // and the page's data-svc attribute (see layout.css): CSS keeps the HTML under the 30 KB budget
-    Object.entries(ICONS).map(([id, f]) => `#t-${id} .nm::before,body[data-svc="${id}"] .hero h1::before { background-image: url("/assets/svc/${f}"); }`).join("\n") + "\n" +
-    (ICONS.telegram ? [1, 2, 3, 4, 5].map(n => `#t-tg-dc${n} .nm::before { background-image: url("/assets/svc/${ICONS.telegram}"); }`).join("\n") + "\n" : "");
+  const cssFull = (await Promise.all(["fonts.css", "base.css", "style.css", "layout.css"].map(f => readFile(new URL(f, src), "utf8")))).join("\n") + `\n.field, .slane { --bands: ${bands}; }\n`;
+  // Each service's favicon before its name in the field rows lives in its own stylesheet, loaded by app.js only when
+  // the field is near the viewport: 84 background images in the blocking CSS delayed the first screen and the exit
+  // checks on phones (a service page's heading icon comes from --svc on <body>, so it needs no extra request).
+  const iconRules = [
+    ...Object.entries(ICONS).map(([id, f]) => `#t-${id} .nm::before { background-image: url("/assets/svc/${f}"); }`),
+    ...(ICONS.telegram ? [1, 2, 3, 4, 5].map(n => `#t-tg-dc${n} .nm::before { background-image: url("/assets/svc/${ICONS.telegram}"); }`) : []),
+  ].join("\n") + "\n";
+  const iconsCss = (await transform(iconRules, { loader: "css", minify: true, legalComments: "none" })).code;
+  const iconsName = `svc.${hash(iconsCss)}.css`;
+  const appFull = `const SVC = ${JSON.stringify(svc)};\nconst SVC_CSS = ${JSON.stringify("/assets/" + iconsName)};\n` + appSrc.replace("/* @lib */", () => core + "\n" + lib);
+  new Function(appFull);                                                // must parse
   // minified with esbuild (pinned version, so the output, and its hash, only changes when the source does)
   const js = (await transform(appFull, { loader: "js", minify: true, target: TARGET, legalComments: "none" })).code;
   const css = (await transform(cssFull, { loader: "css", minify: true, legalComments: "none" })).code;
@@ -116,7 +121,7 @@ export async function build({ check = false } = {}) {
   // every page is indexed in every language, so its hreflang lists all of them
   const altsOf = sub => langs.filter(([l]) => indexed(l, sub));
   const path = (slug, sub) => "/" + (slug ? slug + "/" : "") + (sub ? sub + "/" : "");
-  const RUNTIME_SKIP = new Set(["docs", "egress_link", "seo_title", "seo_desc", "seo_kw", "og_sub", "lede", "lp_title", "lp_desc", "lp_desc_nintendo", "lp_desc_github", "lp_intro", "lp_h1", "lp_kw", "lp_peers", "lp_via", "lp_via_same", "land", "lg_title", "lg_desc", "lg_desc_na", "lg_desc_kr", "lg_h1", "lg_kw", "lg_intro", "lg_about", "lg_region", "sm_cats", "sm_regions", "grp_best", "grp_worst", "sitemap_h", "sm_item", "cta_h", "cta_d", "cta_btn", "one_med", "one_cold", "one_jit",
+  const RUNTIME_SKIP = new Set(["docs", "seo_title", "seo_desc", "seo_kw", "og_sub", "lede", "lp_title", "lp_desc", "lp_desc_nintendo", "lp_desc_github", "lp_intro", "lp_h1", "lp_kw", "lp_peers", "lp_via", "lp_via_same", "land", "lg_title", "lg_desc", "lg_desc_na", "lg_desc_kr", "lg_h1", "lg_kw", "lg_intro", "lg_about", "lg_region", "sm_cats", "sm_regions", "grp_best", "grp_worst", "sitemap_h", "sm_item", "cta_h", "cta_d", "cta_btn", "one_med", "one_cold", "one_jit",
     "name", "h1", "lang_label", "faq_h", "pack", "exit_h", "test_mine", "r_title_one", "r_title_other", "r_one"]);
   // static text the page already shows, and region names (only the server-rendered picker uses them)
   const runtimeKey = k => !RUNTIME_SKIP.has(k) && !k.startsWith("pk_") && !k.startsWith("a_") && !k.startsWith("ss_");
@@ -255,7 +260,7 @@ export async function build({ check = false } = {}) {
         .replace(/(<(\w+)\b[^>]*\sdata-i="(\w+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, k, inner, close) => open + esc(T(k)) + close)
         .replace("{{waitText}}", esc(s ? fill(T("v_one_wait"), { s: sn(s) }) : g ? fill(T("v_grp_wait"), { g: gn }) : T("v_wait"))).replace("{{sitemap}}", sitemapNav).replace("{{autoOn}}", s || g ? " checked" : "")
         .replace("{{lang}}", lang).replace("{{pathsAttr}}", jsonAttr(paths)).replace("{{rootAttr}}", slug || sub ? "" : " data-root")
-        .replace("{{bodyAttr}}", s && ICONS[s.id] ? ` data-svc="${s.id}"` : "")
+        .replace("{{bodyAttr}}", s && ICONS[s.id] ? ` data-svc="${s.id}" style="--svc:url(/assets/svc/${ICONS[s.id]})"` : "")
         .replace("{{prepaint}}", PREPAINT).replace("{{head}}", head).replace("{{css}}", cssName).replace("{{js}}", jsName).replace("{{strings}}", sName)
         .split("{{homeHref}}").join(path(slug, "")).replace("{{langOpts}}", langOpts)
         // the exit list links to EgressLens (which IP each site sees), in the same language
@@ -265,6 +270,7 @@ export async function build({ check = false } = {}) {
         .replace("{{faq}}", faq)
         .replace(/\{\{a:(\w+)\}\}/g, (_, k) => esc(T(k))).replace("{{data}}", JSON.stringify(data).replace(/</g, "\\u003c"));
       if (/\{\{\w+\}\}/.test(html)) throw new Error("unfilled placeholder in " + path(slug, sub) + ": " + /\{\{\w+\}\}/.exec(html)[0]);
+      html = html.replace(/^[ \t]+/gm, "");   // line indentation only: keeps inline whitespace, saves ~560 bytes on the long home pages
       pages.push({ file: (slug ? slug + "/" : "") + (sub ? sub + "/" : "") + "index.html", url, lang, sub, html, idx });
     }
   }
@@ -419,7 +425,7 @@ ${common(stHelp)}
   Cache-Control: public, max-age=3600
 `;
 
-  const files = { ["assets/" + jsName]: app, ["assets/" + cssName]: css, ...stringFiles, "sitemap.xml": sitemap, "robots.txt": robots, "llms.txt": llms, "services.json": cliList, "_headers": headers };
+  const files = { ["assets/" + jsName]: app, ["assets/" + cssName]: css, ["assets/" + iconsName]: iconsCss, ...stringFiles, "sitemap.xml": sitemap, "robots.txt": robots, "llms.txt": llms, "services.json": cliList, "_headers": headers };
   for (const p of pages) files[p.file] = p.html;
 
   const stale = [];
@@ -441,7 +447,7 @@ ${common(stHelp)}
     if (check) stale.push(f + " (old)"); else await rm(new URL(f, pub));
   }
   // old bundles
-  const old = (await readdir(new URL("assets/", pub))).filter(f => /^(app|qr|status|l\.[a-z-]+)\.[0-9a-f]+\.(js|css)$/.test(f) && !files["assets/" + f]);
+  const old = (await readdir(new URL("assets/", pub))).filter(f => /^(app|qr|status|svc|l\.[a-z-]+)\.[0-9a-f]+\.(js|css)$/.test(f) && !files["assets/" + f]);
   if (check && old.length) stale.push(...old.map(f => f + " (old)"));
   else for (const f of old) await rm(new URL("assets/" + f, pub));
   return { stale, pages: pages.length, sizes: { html: Math.max(...pages.map(p => p.html.length)), js: app.length, css: css.length } };

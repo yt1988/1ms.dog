@@ -49,112 +49,112 @@
 <meta name="twitter:description" content="Miss die Latenz zu Google direkt im Browser: 10 echte HTTPS-Anfragen an Google mit Median, erster Verbindung und Jitter, dazu deine Ausgangs-IP und dein Anbieter. Kostenlos, ohne Anmeldung.">
 <meta name="twitter:image" content="https://1ms.dog/og/de.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://1ms.dog/#site","name":"1ms.dog","url":"https://1ms.dog/","inLanguage":["en","zh-CN","zh-TW","ja","ko","es","fr","de","pt","ru"]},{"@type":"WebApplication","name":"Wie schnell ist Google aus deinem Netz?","url":"https://1ms.dog/de/google/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Miss die Latenz zu Google direkt im Browser: 10 echte HTTPS-Anfragen an Google mit Median, erster Verbindung und Jitter, dazu deine Ausgangs-IP und dein Anbieter. Kostenlos, ohne Anmeldung.","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://1ms.dog/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1ms.dog","item":"https://1ms.dog/de/"},{"@type":"ListItem","position":2,"name":"Google","item":"https://1ms.dog/de/google/"}]}]}</script>
-<link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
-<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/app.ef63a57581.css">
+<link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high" media="(min-width: 721px)">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 721px)">
+<link rel="stylesheet" href="/assets/app.5e72289d0c.css">
 </head>
-<body data-svc="google">
+<body data-svc="google" style="--svc:url(/assets/svc/google.png)">
 <div class="app">
-  <header class="top">
-    <a class="brand" href="/de/" aria-label="1ms.dog">
-      <img class="logo-light" src="/assets/logo-light.svg" width="90" height="36" alt="1ms">
-      <img class="logo-dark" src="/assets/logo-dark.svg" width="90" height="36" alt="1ms">
-    </a>
-    <div class="top-acts">
-      <label class="sel"><span class="sr" data-i="lang_label">Sprache</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4 2.8 6.5S10 12.5 8 14.5C6 12.5 5.2 10.5 5.2 8S6 3.5 8 1.5z"/></svg>
-        <select id="lang"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option></select>
-      </label>
-      <button class="icon-btn" id="helpBtn" type="button" aria-haspopup="dialog" aria-controls="help"><span class="sr" data-i="faq_h">So funktioniert’s</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1v.4M8 11.3v.1"/></svg>
-      </button>
-      <a class="icon-btn gh" href="https://github.com/yt1988/1ms.dog" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg></a>
-      <button class="icon-btn" id="theme" type="button" aria-label="Systemeinstellung">
-        <svg class="i-sys" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg>
-        <svg class="i-light" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
-        <svg class="i-dark" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3z"/></svg>
-      </button>
-    </div>
-  </header>
+<header class="top">
+<a class="brand" href="/de/" aria-label="1ms.dog">
+<img class="logo-light" src="/assets/logo-light.svg" width="90" height="36" alt="1ms">
+<img class="logo-dark" src="/assets/logo-dark.svg" width="90" height="36" alt="1ms">
+</a>
+<div class="top-acts">
+<label class="sel"><span class="sr" data-i="lang_label">Sprache</span>
+<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4 2.8 6.5S10 12.5 8 14.5C6 12.5 5.2 10.5 5.2 8S6 3.5 8 1.5z"/></svg>
+<select id="lang"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option><option value="de" selected>Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option></select>
+</label>
+<button class="icon-btn" id="helpBtn" type="button" aria-haspopup="dialog" aria-controls="help"><span class="sr" data-i="faq_h">So funktioniert’s</span>
+<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.5.2-.8.6-.8 1.1v.4M8 11.3v.1"/></svg>
+</button>
+<a class="icon-btn gh" href="https://github.com/yt1988/1ms.dog" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg></a>
+<button class="icon-btn" id="theme" type="button" aria-label="Systemeinstellung">
+<svg class="i-sys" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg>
+<svg class="i-light" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
+<svg class="i-dark" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3z"/></svg>
+</button>
+</div>
+</header>
 
-  <main>
-    <div class="shared" id="shared" hidden><span id="sharedTxt"></span>
-      <span class="shared-b"><button class="btn pri" id="testMine" type="button" data-i="test_mine">Meine Verbindung testen</button></span></div>
+<main>
+<div class="shared" id="shared" hidden><span id="sharedTxt"></span>
+<span class="shared-b"><button class="btn pri" id="testMine" type="button" data-i="test_mine">Meine Verbindung testen</button></span></div>
 
-    <section class="hero card">
-      <div class="hero-l">
-        <h1>Wie schnell ist Google aus deinem Netz?</h1>
-        <p class="intro">Dein Browser misst 10 echte HTTPS-Anfragen an Google über dein tatsächliches WLAN, deinen Anbieter und ein eventuelles VPN oder einen Proxy und zeigt dann Median, erste Verbindung und Jitter.</p>
-        <div class="exits" id="exits">
-          <div class="ex-h"><span data-i="exit_h">Deine Ausgangs-IP</span><button class="mini" id="eye" type="button" data-i="hide">IPs ausblenden</button><a class="eg ext" data-tool="egress" target="_blank" rel="noopener" hidden><span data-i="egress_link">Sieh nach, welche IP jede Website sieht</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M12 10v3.5H2.5V4H6"/></svg></a><span class="ex-p" id="exProg" aria-live="polite"></span></div>
-          <ul id="exList"><li class="ex sk-row"><span class="sk-t" data-i="sniff">Suche deine Ausgangs-IP…</span></li></ul>
-          <p class="ex-note" id="exNote" hidden></p>
-          <p class="links" id="exLinks" hidden></p>
-        </div>
-      </div>
+<section class="hero card">
+<div class="hero-l">
+<h1>Wie schnell ist Google aus deinem Netz?</h1>
+<p class="intro">Dein Browser misst 10 echte HTTPS-Anfragen an Google über dein tatsächliches WLAN, deinen Anbieter und ein eventuelles VPN oder einen Proxy und zeigt dann Median, erste Verbindung und Jitter.</p>
+<div class="exits" id="exits">
+<div class="ex-h"><span data-i="exit_h">Deine Ausgangs-IP</span><button class="mini" id="eye" type="button" data-i="hide">IPs ausblenden</button><a class="eg ext" data-tool="egress" target="_blank" rel="noopener"><span data-i="egress_link">Sieh nach, welche IP jede Website sieht</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M12 10v3.5H2.5V4H6"/></svg></a><span class="ex-p" id="exProg" aria-live="polite"></span></div>
+<ul id="exList"><li class="ex sk-row"><span class="sk-t" data-i="sniff">Suche deine Ausgangs-IP…</span></li></ul>
+<p class="ex-note" id="exNote" hidden></p>
+<p class="links" id="exLinks" hidden></p>
+</div>
+</div>
 <div class="stage" id="stage" data-mood="sniff">
 <p class="bubble" id="bubble" aria-live="polite" data-i="mood_sniff">Schnüffel, schnüffel… wo sind wir?</p>
 <button class="dog" id="dog" type="button" aria-label="Hund streicheln">
-<img src="/assets/shiba-still.webp" width="960" height="540" alt="1ms.dog-Shiba" id="dogImg" fetchpriority="high" decoding="async">
+<img src="/assets/shiba-still.webp" width="960" height="540" alt="1ms.dog-Shiba" id="dogImg" fetchpriority="high" loading="lazy" decoding="async">
 <span class="zzz" aria-hidden="true">z<i>z</i><b>z</b></span>
 </button>
 <span class="ground" aria-hidden="true"></span>
 </div>
-      <div class="sum" id="sum">
-        <div class="sum-head"><p class="v-h" id="vHead" data-i="sniff">Suche deine Ausgangs-IP…</p><p class="v-d" id="vText">Sind die Anfragen durch, siehst du, wie schnell Google von hier aus ist.</p><p class="links" id="vLinks" hidden></p></div>
-        <div class="sum-acts">
-          <div class="sum-btns">
-            <button class="btn pri" id="run" type="button"><span data-i="start">Test starten</span></button>
-            <button class="btn" id="share" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.5l3 3M3 8v5.5h10V8"/></svg><span data-i="share">Teilen</span></button>
-          </div>
-          <label class="auto"><input type="checkbox" id="auto" checked><span class="sw" aria-hidden="true"></span><span data-i="auto_label">Beim Öffnen der Seite testen</span></label>
-        </div>
-        <div class="prog" id="prog"><i></i></div>
-        <div class="stats">
-          <div class="stat" id="stMed"><em data-i="one_med">Latenz (Median)</em><b>–</b><i></i></div>
-          <div class="stat" id="stCold"><em data-i="one_cold">Erste Verbindung</em><b>–</b><i></i></div>
-          <div class="stat" id="stJit"><em data-i="one_jit">Jitter</em><b>–</b><i></i></div>
-        </div>
-        <div class="slane" id="slane" aria-hidden="true"><span class="trk"></span><span class="dots" id="dots"></span></div>
-      </div>
-    </section>
+<div class="sum" id="sum">
+<div class="sum-head"><p class="v-h" id="vHead" data-i="sniff">Suche deine Ausgangs-IP…</p><p class="v-d" id="vText">Sind die Anfragen durch, siehst du, wie schnell Google von hier aus ist.</p><p class="links" id="vLinks" hidden></p></div>
+<div class="sum-acts">
+<div class="sum-btns">
+<button class="btn pri" id="run" type="button"><span data-i="start">Test starten</span></button>
+<button class="btn" id="share" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.5l3 3M3 8v5.5h10V8"/></svg><span data-i="share">Teilen</span></button>
+</div>
+<label class="auto"><input type="checkbox" id="auto" checked><span class="sw" aria-hidden="true"></span><span data-i="auto_label">Beim Öffnen der Seite testen</span></label>
+</div>
+<div class="prog" id="prog"><i></i></div>
+<div class="stats">
+<div class="stat" id="stMed"><em data-i="one_med">Latenz (Median)</em><b>–</b><i></i></div>
+<div class="stat" id="stCold"><em data-i="one_cold">Erste Verbindung</em><b>–</b><i></i></div>
+<div class="stat" id="stJit"><em data-i="one_jit">Jitter</em><b>–</b><i></i></div>
+</div>
+<div class="slane" id="slane" aria-hidden="true"><span class="trk"></span><span class="dots" id="dots"></span></div>
+</div>
+</section>
 
-    <!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
-    <a class="cta card" href="/de/"><span><b data-i="cta_h">Wie schnell ist der Rest?</b><i data-i="cta_d">Die Startseite testet 40 Dienste auf einmal und sagt dir, wo es hakt.</i></span><span class="btn" data-i="cta_btn">Alle Dienste testen</span></a>
+<!-- a subpage tests only its own item; everything else is one secondary link away, right under the verdict -->
+<a class="cta card" href="/de/"><span><b data-i="cta_h">Wie schnell ist der Rest?</b><i data-i="cta_d">Die Startseite testet 40 Dienste auf einmal und sagt dir, wo es hakt.</i></span><span class="btn" data-i="cta_btn">Alle Dienste testen</span></a>
 <section class="faq card" aria-labelledby="faqH">
-      <h2 id="faqH">So funktioniert’s</h2>
-      <div class="qa"><h3>Wie schnell ist Google aus deinem Netz?</h3><p>Zum Vergleich testet die Startseite Google zusammen mit den anderen Diensten der Kategorie Alltagsseiten: Apple, Microsoft, Wikipedia, Amazon, Zoom. Google wird über das Netz von Google ausgeliefert, die Messung endet am nächsten Google-Standort. Gemini, YouTube, Google Cloud CDN nutzen dasselbe Netz: Sind sie auch langsam, liegt das Problem auf deinem Weg zu Google, nicht bei Google.</p></div>
-      <div class="qa"><h3>Wie wird die Latenz gemessen?</h3><p>Dein Browser baut zu jedem Dienst eine echte HTTPS-Verbindung auf. Die erste Anfrage dient nur dem Verbindungsaufbau (DNS-Abfrage, TCP- und TLS-Handshake); sie wird getrennt angezeigt und nicht mitgezählt. Danach laufen über dieselbe Verbindung einige gemessene Anfragen, und wir zeigen den Median. Das ist der Weg von deinem Gerät zum nächsten Server und zurück, über WLAN, Anbieter und einen eventuellen Proxy: genau die Verzögerung, die deine Apps spüren.</p></div>
-      <div class="qa"><h3>Warum weicht das vom Ping ab?</h3><p>Ping nutzt ICMP, das Browser nicht senden können, und viele Netze behandeln ICMP anders als normalen Verkehr. Ein guter Ping heißt also nicht immer, dass Apps schnell sind. Die HTTPS-Messung nimmt denselben Weg wie deine Apps. Die Werte liegen meist ein paar Millisekunden über dem Ping, weil der Server eine Anfrage beantworten muss.</p></div>
-      <div class="qa"><h3>Was bedeuten die Hunde-Tempos?</h3><p>Blitz ≤ 30 ms: etwa dieselbe Stadt. Sprint ≤ 80 ms: dieselbe Region. Trab ≤ 150 ms: reicht für fast alles. Spaziergang ≤ 300 ms: in Spielen und Anrufen spürbar. Nickerchen &gt; 300 ms: weit weg oder eine überlastete Strecke. Nicht zurück: keine Verbindung innerhalb von 5 Sekunden, der Dienst ist von hier also nicht erreichbar. Unter 2 ms erscheint der legendäre 1ms-Hund.</p></div>
-      <div class="qa"><h3>Werden meine Daten irgendwohin geschickt?</h3><p>Deine Ergebnisse werden nicht an uns geschickt. Die Latenz-Anfragen gehen direkt von deinem Browser zu den gemessenen Diensten. Um deine Ausgangs-IP zu finden, fragt dein Browser 1ms.dog, dessen zwei eigene Prüfserver (wenn eingerichtet) und einige öffentliche IP-Abfragedienste. Die sehen dabei deine IP, denn genau so funktioniert eine IP-Prüfung. Dein letztes Ergebnis bleibt in diesem Browser, um Änderungen zu zeigen. Ein Ergebnis verlässt deinen Browser nur, wenn du es teilst oder ein Problem meldest. Ein geteilter Link enthält Land und Messwerte, Stadt und Netz nur, wenn du das Kästchen ankreuzt, und nie IP-Adressen. Auf 1ms.dog wird der Link gekürzt und ein Bild des Ergebnisses für die Linkvorschau in Messengern gespeichert. Nach einem vollständigen Test tauscht dein Browser außerdem ein paar winzige Nachrichten mit dem Server von 1ms.dog in Tokio aus, um die Antwortzeit dorthin zu messen; dieser Server speichert keine Protokolle.</p></div>
-    </section>
-  </main>
+<h2 id="faqH">So funktioniert’s</h2>
+<div class="qa"><h3>Wie schnell ist Google aus deinem Netz?</h3><p>Zum Vergleich testet die Startseite Google zusammen mit den anderen Diensten der Kategorie Alltagsseiten: Apple, Microsoft, Wikipedia, Amazon, Zoom. Google wird über das Netz von Google ausgeliefert, die Messung endet am nächsten Google-Standort. Gemini, YouTube, Google Cloud CDN nutzen dasselbe Netz: Sind sie auch langsam, liegt das Problem auf deinem Weg zu Google, nicht bei Google.</p></div>
+<div class="qa"><h3>Wie wird die Latenz gemessen?</h3><p>Dein Browser baut zu jedem Dienst eine echte HTTPS-Verbindung auf. Die erste Anfrage dient nur dem Verbindungsaufbau (DNS-Abfrage, TCP- und TLS-Handshake); sie wird getrennt angezeigt und nicht mitgezählt. Danach laufen über dieselbe Verbindung einige gemessene Anfragen, und wir zeigen den Median. Das ist der Weg von deinem Gerät zum nächsten Server und zurück, über WLAN, Anbieter und einen eventuellen Proxy: genau die Verzögerung, die deine Apps spüren.</p></div>
+<div class="qa"><h3>Warum weicht das vom Ping ab?</h3><p>Ping nutzt ICMP, das Browser nicht senden können, und viele Netze behandeln ICMP anders als normalen Verkehr. Ein guter Ping heißt also nicht immer, dass Apps schnell sind. Die HTTPS-Messung nimmt denselben Weg wie deine Apps. Die Werte liegen meist ein paar Millisekunden über dem Ping, weil der Server eine Anfrage beantworten muss.</p></div>
+<div class="qa"><h3>Was bedeuten die Hunde-Tempos?</h3><p>Blitz ≤ 30 ms: etwa dieselbe Stadt. Sprint ≤ 80 ms: dieselbe Region. Trab ≤ 150 ms: reicht für fast alles. Spaziergang ≤ 300 ms: in Spielen und Anrufen spürbar. Nickerchen &gt; 300 ms: weit weg oder eine überlastete Strecke. Nicht zurück: keine Verbindung innerhalb von 5 Sekunden, der Dienst ist von hier also nicht erreichbar. Unter 2 ms erscheint der legendäre 1ms-Hund.</p></div>
+<div class="qa"><h3>Werden meine Daten irgendwohin geschickt?</h3><p>Deine Ergebnisse werden nicht an uns geschickt. Die Latenz-Anfragen gehen direkt von deinem Browser zu den gemessenen Diensten. Um deine Ausgangs-IP zu finden, fragt dein Browser 1ms.dog, dessen zwei eigene Prüfserver (wenn eingerichtet) und einige öffentliche IP-Abfragedienste. Die sehen dabei deine IP, denn genau so funktioniert eine IP-Prüfung. Dein letztes Ergebnis bleibt in diesem Browser, um Änderungen zu zeigen. Ein Ergebnis verlässt deinen Browser nur, wenn du es teilst oder ein Problem meldest. Ein geteilter Link enthält Land und Messwerte, Stadt und Netz nur, wenn du das Kästchen ankreuzt, und nie IP-Adressen. Auf 1ms.dog wird der Link gekürzt und ein Bild des Ergebnisses für die Linkvorschau in Messengern gespeichert. Nach einem vollständigen Test tauscht dein Browser außerdem ein paar winzige Nachrichten mit dem Server von 1ms.dog in Tokio aus, um die Antwortzeit dorthin zu messen; dieser Server speichert keine Protokolle.</p></div>
+</section>
+</main>
 
-  <footer class="foot">
-    <nav class="sitemap" aria-label="Alle Ping-Tests"><b>Ping-Tests:</b><a href="/de/">Alle Dienste testen</a><a href="/de/status/">Dienststatus</a><a href="/de/chatgpt/">ChatGPT Ping-Test</a><a href="/de/claude/">Claude Ping-Test</a><a href="/de/gemini/">Gemini Ping-Test</a><a href="/de/youtube/">YouTube Ping-Test</a><a href="/de/netflix/">Netflix Ping-Test</a><a href="/de/discord/">Discord Ping-Test</a><a href="/de/twitch/">Twitch Ping-Test</a><a href="/de/steam/">Steam Ping-Test</a><a href="/de/playstation/">PlayStation Ping-Test</a><a href="/de/github/">GitHub Ping-Test</a><i class="br"></i><b>Nach Kategorie:</b><a href="/de/ai/">KI</a><a href="/de/web/">Alltagsseiten</a><a href="/de/video/">Video &amp; Musik</a><a href="/de/social/">Social Media &amp; Messenger</a><a href="/de/dev/">Entwicklertools</a><a href="/de/game/">Gaming</a><a href="/de/cdn/">CDN-Anbieter</a><i class="br"></i><b>Nach Region:</b><a href="/de/region/cn/">Festlandchina</a><a href="/de/region/tw/">Taiwan, China · Hongkong</a><a href="/de/region/jp/">Japan</a><a href="/de/region/kr/">Korea</a><a href="/de/region/ru/">Russland</a><a href="/de/region/in/">Südasien</a><a href="/de/region/sea/">Südostasien</a><a href="/de/region/eu/">Europa</a><a href="/de/region/latam/">Lateinamerika</a><a href="/de/region/na/">Nordamerika</a><a href="/de/region/me/">Naher Osten</a></nav>
-  </footer>
+<footer class="foot">
+<nav class="sitemap" aria-label="Alle Ping-Tests"><b>Ping-Tests:</b><a href="/de/">Alle Dienste testen</a><a href="/de/status/">Dienststatus</a><a href="/de/chatgpt/">ChatGPT Ping-Test</a><a href="/de/claude/">Claude Ping-Test</a><a href="/de/gemini/">Gemini Ping-Test</a><a href="/de/youtube/">YouTube Ping-Test</a><a href="/de/netflix/">Netflix Ping-Test</a><a href="/de/discord/">Discord Ping-Test</a><a href="/de/twitch/">Twitch Ping-Test</a><a href="/de/steam/">Steam Ping-Test</a><a href="/de/playstation/">PlayStation Ping-Test</a><a href="/de/github/">GitHub Ping-Test</a><i class="br"></i><b>Nach Kategorie:</b><a href="/de/ai/">KI</a><a href="/de/web/">Alltagsseiten</a><a href="/de/video/">Video &amp; Musik</a><a href="/de/social/">Social Media &amp; Messenger</a><a href="/de/dev/">Entwicklertools</a><a href="/de/game/">Gaming</a><a href="/de/cdn/">CDN-Anbieter</a><i class="br"></i><b>Nach Region:</b><a href="/de/region/cn/">Festlandchina</a><a href="/de/region/tw/">Taiwan, China · Hongkong</a><a href="/de/region/jp/">Japan</a><a href="/de/region/kr/">Korea</a><a href="/de/region/ru/">Russland</a><a href="/de/region/in/">Südasien</a><a href="/de/region/sea/">Südostasien</a><a href="/de/region/eu/">Europa</a><a href="/de/region/latam/">Lateinamerika</a><a href="/de/region/na/">Nordamerika</a><a href="/de/region/me/">Naher Osten</a></nav>
+</footer>
 </div>
 
 <div class="scrim" id="help" hidden>
-  <div class="dialog help" role="dialog" aria-modal="true" aria-labelledby="helpT">
-    <div class="dlg-h"><h2 id="helpT" data-i="faq_h">So funktioniert’s</h2>
-      <button class="icon-btn" data-close type="button" aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-    <div class="help-b">
-      <nav class="help-nav" id="helpNav" role="tablist"><button type="button" role="tab" data-hq="0" aria-selected="true">Wie schnell ist Google aus deinem Netz?</button><button type="button" role="tab" data-hq="1" aria-selected="false">Was ist die Ausgangs-IP?</button><button type="button" role="tab" data-hq="2" aria-selected="false">Warum sehe ich einen direkten und einen Proxy-Ausgang?</button><button type="button" role="tab" data-hq="3" aria-selected="false">Wie wird die Latenz gemessen?</button><button type="button" role="tab" data-hq="4" aria-selected="false">Warum weicht das vom Ping ab?</button><button type="button" role="tab" data-hq="5" aria-selected="false">Was bedeuten die Hunde-Tempos?</button><button type="button" role="tab" data-hq="6" aria-selected="false">Werden meine Daten irgendwohin geschickt?</button></nav>
-      <div class="help-pick">
-        <button class="icon-btn" type="button" data-hstep="-1" aria-label="Zurück"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"/></svg></button>
-        <select id="helpSel" aria-labelledby="helpT"></select>
-        <button class="icon-btn" type="button" data-hstep="1" aria-label="Weiter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button>
-      </div>
-      <div class="help-c" id="helpC"><article data-hqb="0"><h3>Wie schnell ist Google aus deinem Netz?</h3><p>Zum Vergleich testet die Startseite Google zusammen mit den anderen Diensten der Kategorie Alltagsseiten: Apple, Microsoft, Wikipedia, Amazon, Zoom. Google wird über das Netz von Google ausgeliefert, die Messung endet am nächsten Google-Standort. Gemini, YouTube, Google Cloud CDN nutzen dasselbe Netz: Sind sie auch langsam, liegt das Problem auf deinem Weg zu Google, nicht bei Google.</p></article><article data-hqb="1" hidden><h3>Was ist die Ausgangs-IP?</h3><p>Das ist die Adresse, die Websites sehen, wenn du sie besuchst. Zu Hause gehört sie meist deinem Internetanbieter. Mit VPN, Proxy, Firmennetz oder iCloud Privat-Relay gehört sie dem, der deinen Verkehr weiterleitet, und der kann in einer anderen Stadt oder einem anderen Land sitzen. Sie bestimmt auch, zu welchem Server ein Dienst dich schickt, und damit dein Tempo.</p></article><article data-hqb="2" hidden><h3>Warum sehe ich einen direkten und einen Proxy-Ausgang?</h3><p>Weil viele Proxys und VPNs Split-Routing nutzen, also den Weg je nach Website wählen: Manche Seiten laufen direkt, der Rest über den Proxy. Eine einzelne IP-Prüfung sieht nur ihren eigenen Weg. Deshalb fragen wir mehrere gleichzeitig (unsere beiden eigenen Prüfserver, sofern diese Seite damit eingerichtet ist – einer in Schanghai, einer in Tokio; sie zeigen, welche Route ein Ausgang nimmt –, 1ms.dog, eine Seite in Festlandchina, Cloudflare, ip.sb, ipinfo.io, nur IPv4, nur IPv6, WebRTC über UDP), fassen nach Netz zusammen und trennen Netzart und Pfadbelege: Rechenzentren, VPN oder Proxy gelten als Proxy; ein normales Anbieter-Netz ist nicht allein deshalb direkt, sondern braucht lokale Pfadbelege neben einem Proxy-Ausgang (Inland, UDP oder Einzel-Stack), sonst bleibt es unbekannt. Antworten Dienste, die in deinem Land sonst gesperrt sind, zeigen wir dir einen Ausgang, den keine Prüfung sah.</p></article><article data-hqb="3" hidden><h3>Wie wird die Latenz gemessen?</h3><p>Dein Browser baut zu jedem Dienst eine echte HTTPS-Verbindung auf. Die erste Anfrage dient nur dem Verbindungsaufbau (DNS-Abfrage, TCP- und TLS-Handshake); sie wird getrennt angezeigt und nicht mitgezählt. Danach laufen über dieselbe Verbindung einige gemessene Anfragen, und wir zeigen den Median. Das ist der Weg von deinem Gerät zum nächsten Server und zurück, über WLAN, Anbieter und einen eventuellen Proxy: genau die Verzögerung, die deine Apps spüren.</p></article><article data-hqb="4" hidden><h3>Warum weicht das vom Ping ab?</h3><p>Ping nutzt ICMP, das Browser nicht senden können, und viele Netze behandeln ICMP anders als normalen Verkehr. Ein guter Ping heißt also nicht immer, dass Apps schnell sind. Die HTTPS-Messung nimmt denselben Weg wie deine Apps. Die Werte liegen meist ein paar Millisekunden über dem Ping, weil der Server eine Anfrage beantworten muss.</p></article><article data-hqb="5" hidden><h3>Was bedeuten die Hunde-Tempos?</h3><p>Blitz ≤ 30 ms: etwa dieselbe Stadt. Sprint ≤ 80 ms: dieselbe Region. Trab ≤ 150 ms: reicht für fast alles. Spaziergang ≤ 300 ms: in Spielen und Anrufen spürbar. Nickerchen &gt; 300 ms: weit weg oder eine überlastete Strecke. Nicht zurück: keine Verbindung innerhalb von 5 Sekunden, der Dienst ist von hier also nicht erreichbar. Unter 2 ms erscheint der legendäre 1ms-Hund.</p></article><article data-hqb="6" hidden><h3>Werden meine Daten irgendwohin geschickt?</h3><p>Deine Ergebnisse werden nicht an uns geschickt. Die Latenz-Anfragen gehen direkt von deinem Browser zu den gemessenen Diensten. Um deine Ausgangs-IP zu finden, fragt dein Browser 1ms.dog, dessen zwei eigene Prüfserver (wenn eingerichtet) und einige öffentliche IP-Abfragedienste. Die sehen dabei deine IP, denn genau so funktioniert eine IP-Prüfung. Dein letztes Ergebnis bleibt in diesem Browser, um Änderungen zu zeigen. Ein Ergebnis verlässt deinen Browser nur, wenn du es teilst oder ein Problem meldest. Ein geteilter Link enthält Land und Messwerte, Stadt und Netz nur, wenn du das Kästchen ankreuzt, und nie IP-Adressen. Auf 1ms.dog wird der Link gekürzt und ein Bild des Ergebnisses für die Linkvorschau in Messengern gespeichert. Nach einem vollständigen Test tauscht dein Browser außerdem ein paar winzige Nachrichten mit dem Server von 1ms.dog in Tokio aus, um die Antwortzeit dorthin zu messen; dieser Server speichert keine Protokolle.</p></article></div>
-    </div>
-  </div>
+<div class="dialog help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+<div class="dlg-h"><h2 id="helpT" data-i="faq_h">So funktioniert’s</h2>
+<button class="icon-btn" data-close type="button" aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+<div class="help-b">
+<nav class="help-nav" id="helpNav" role="tablist"><button type="button" role="tab" data-hq="0" aria-selected="true">Wie schnell ist Google aus deinem Netz?</button><button type="button" role="tab" data-hq="1" aria-selected="false">Was ist die Ausgangs-IP?</button><button type="button" role="tab" data-hq="2" aria-selected="false">Warum sehe ich einen direkten und einen Proxy-Ausgang?</button><button type="button" role="tab" data-hq="3" aria-selected="false">Wie wird die Latenz gemessen?</button><button type="button" role="tab" data-hq="4" aria-selected="false">Warum weicht das vom Ping ab?</button><button type="button" role="tab" data-hq="5" aria-selected="false">Was bedeuten die Hunde-Tempos?</button><button type="button" role="tab" data-hq="6" aria-selected="false">Werden meine Daten irgendwohin geschickt?</button></nav>
+<div class="help-pick">
+<button class="icon-btn" type="button" data-hstep="-1" aria-label="Zurück"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4"/></svg></button>
+<select id="helpSel" aria-labelledby="helpT"></select>
+<button class="icon-btn" type="button" data-hstep="1" aria-label="Weiter"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button>
+</div>
+<div class="help-c" id="helpC"><article data-hqb="0"><h3>Wie schnell ist Google aus deinem Netz?</h3><p>Zum Vergleich testet die Startseite Google zusammen mit den anderen Diensten der Kategorie Alltagsseiten: Apple, Microsoft, Wikipedia, Amazon, Zoom. Google wird über das Netz von Google ausgeliefert, die Messung endet am nächsten Google-Standort. Gemini, YouTube, Google Cloud CDN nutzen dasselbe Netz: Sind sie auch langsam, liegt das Problem auf deinem Weg zu Google, nicht bei Google.</p></article><article data-hqb="1" hidden><h3>Was ist die Ausgangs-IP?</h3><p>Das ist die Adresse, die Websites sehen, wenn du sie besuchst. Zu Hause gehört sie meist deinem Internetanbieter. Mit VPN, Proxy, Firmennetz oder iCloud Privat-Relay gehört sie dem, der deinen Verkehr weiterleitet, und der kann in einer anderen Stadt oder einem anderen Land sitzen. Sie bestimmt auch, zu welchem Server ein Dienst dich schickt, und damit dein Tempo.</p></article><article data-hqb="2" hidden><h3>Warum sehe ich einen direkten und einen Proxy-Ausgang?</h3><p>Weil viele Proxys und VPNs Split-Routing nutzen, also den Weg je nach Website wählen: Manche Seiten laufen direkt, der Rest über den Proxy. Eine einzelne IP-Prüfung sieht nur ihren eigenen Weg. Deshalb fragen wir mehrere gleichzeitig (unsere beiden eigenen Prüfserver, sofern diese Seite damit eingerichtet ist – einer in Schanghai, einer in Tokio; sie zeigen, welche Route ein Ausgang nimmt –, 1ms.dog, eine Seite in Festlandchina, Cloudflare, ip.sb, ipinfo.io, nur IPv4, nur IPv6, WebRTC über UDP), fassen nach Netz zusammen und trennen Netzart und Pfadbelege: Rechenzentren, VPN oder Proxy gelten als Proxy; ein normales Anbieter-Netz ist nicht allein deshalb direkt, sondern braucht lokale Pfadbelege neben einem Proxy-Ausgang (Inland, UDP oder Einzel-Stack), sonst bleibt es unbekannt. Antworten Dienste, die in deinem Land sonst gesperrt sind, zeigen wir dir einen Ausgang, den keine Prüfung sah.</p></article><article data-hqb="3" hidden><h3>Wie wird die Latenz gemessen?</h3><p>Dein Browser baut zu jedem Dienst eine echte HTTPS-Verbindung auf. Die erste Anfrage dient nur dem Verbindungsaufbau (DNS-Abfrage, TCP- und TLS-Handshake); sie wird getrennt angezeigt und nicht mitgezählt. Danach laufen über dieselbe Verbindung einige gemessene Anfragen, und wir zeigen den Median. Das ist der Weg von deinem Gerät zum nächsten Server und zurück, über WLAN, Anbieter und einen eventuellen Proxy: genau die Verzögerung, die deine Apps spüren.</p></article><article data-hqb="4" hidden><h3>Warum weicht das vom Ping ab?</h3><p>Ping nutzt ICMP, das Browser nicht senden können, und viele Netze behandeln ICMP anders als normalen Verkehr. Ein guter Ping heißt also nicht immer, dass Apps schnell sind. Die HTTPS-Messung nimmt denselben Weg wie deine Apps. Die Werte liegen meist ein paar Millisekunden über dem Ping, weil der Server eine Anfrage beantworten muss.</p></article><article data-hqb="5" hidden><h3>Was bedeuten die Hunde-Tempos?</h3><p>Blitz ≤ 30 ms: etwa dieselbe Stadt. Sprint ≤ 80 ms: dieselbe Region. Trab ≤ 150 ms: reicht für fast alles. Spaziergang ≤ 300 ms: in Spielen und Anrufen spürbar. Nickerchen &gt; 300 ms: weit weg oder eine überlastete Strecke. Nicht zurück: keine Verbindung innerhalb von 5 Sekunden, der Dienst ist von hier also nicht erreichbar. Unter 2 ms erscheint der legendäre 1ms-Hund.</p></article><article data-hqb="6" hidden><h3>Werden meine Daten irgendwohin geschickt?</h3><p>Deine Ergebnisse werden nicht an uns geschickt. Die Latenz-Anfragen gehen direkt von deinem Browser zu den gemessenen Diensten. Um deine Ausgangs-IP zu finden, fragt dein Browser 1ms.dog, dessen zwei eigene Prüfserver (wenn eingerichtet) und einige öffentliche IP-Abfragedienste. Die sehen dabei deine IP, denn genau so funktioniert eine IP-Prüfung. Dein letztes Ergebnis bleibt in diesem Browser, um Änderungen zu zeigen. Ein Ergebnis verlässt deinen Browser nur, wenn du es teilst oder ein Problem meldest. Ein geteilter Link enthält Land und Messwerte, Stadt und Netz nur, wenn du das Kästchen ankreuzt, und nie IP-Adressen. Auf 1ms.dog wird der Link gekürzt und ein Bild des Ergebnisses für die Linkvorschau in Messengern gespeichert. Nach einem vollständigen Test tauscht dein Browser außerdem ein paar winzige Nachrichten mit dem Server von 1ms.dog in Tokio aus, um die Antwortzeit dorthin zu messen; dieser Server speichert keine Protokolle.</p></article></div>
+</div>
+</div>
 </div>
 
 
 <script type="application/json" id="data">{"lang":"de","paths":{"en":"/google/","zh-CN":"/zh-cn/google/","zh-TW":"/zh-tw/google/","ja":"/ja/google/","ko":"/ko/google/","es":"/es/google/","fr":"/fr/google/","de":"/de/google/","pt":"/pt/google/","ru":"/ru/google/"},"pack":"eu","spot":"google","set":null}</script>
-<script src="/assets/l.de.5cc6a39eb2.js" defer></script>
-<script src="/assets/app.e17110975c.js" defer></script>
+<script src="/assets/l.de.0b9715f63b.js" defer></script>
+<script src="/assets/app.8e69af47c0.js" defer></script>
 </body>
 </html>

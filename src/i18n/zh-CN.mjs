@@ -100,7 +100,7 @@ export default {
 
   ipqs_t: "看看这个 IP 干不干净",
 
-  asn_t: "查这个网络（AS）", l_v6: "完整测一遍 IPv6", l_v6_none: "没查到 IPv6，测一下", l_who: "网站还能看到你哪些信息", l_speed: "测下载和上传速度", l_check: "做一次完整体检", l_ai: "{s} 看到的是哪个 IP",
+  asn_t: "查这个网络（AS）", l_v6: "完整测一遍 IPv6", l_v6_none: "没查到 IPv6，测一下", l_who: "网站还能看到你哪些信息", l_speed: "测下载和上传速度", l_check: "做一次完整体检", l_ai: "{s} 看到的是哪个 IP", l_unlock: "看看这条线路能用哪些 AI 和流媒体",
   // the command-line tool's card and dialog (home page)
   cli_h: "在服务器上也能测",
   cli_sub: "在 VPS、Linux 主机或路由器上运行这条命令，用真实的 HTTPS 请求测同样的服务、给出同样的结论，最后打印一个结果链接，可以在这里打开。",

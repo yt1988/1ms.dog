@@ -100,7 +100,7 @@ export default {
 
   ipqs_t: "Prüfen, wie sauber diese IP ist",
 
-  asn_t: "Dieses Netz (AS) nachschlagen", l_v6: "Vollständiger IPv6-Test", l_v6_none: "Kein IPv6 gefunden: testen", l_who: "Was Websites sonst noch über dich sehen", l_speed: "Download- und Upload-Tempo messen", l_check: "Kompletten Check machen", l_ai: "Welche IP {s} sieht",
+  asn_t: "Dieses Netz (AS) nachschlagen", l_v6: "Vollständiger IPv6-Test", l_v6_none: "Kein IPv6 gefunden: testen", l_who: "Was Websites sonst noch über dich sehen", l_speed: "Download- und Upload-Tempo messen", l_check: "Kompletten Check machen", l_ai: "Welche IP {s} sieht", l_unlock: "Prüfen, welche KI- und Streaming-Dienste hier gehen",
   // the command-line tool's card and dialog (home page)
   cli_h: "Teste auch von einem Server",
   cli_sub: "Führ diesen Befehl auf einem VPS, einem Linux-Rechner oder einem Router aus. Er misst dieselben Dienste über echtes HTTPS, liefert dasselbe Urteil und zeigt am Ende einen Ergebnis-Link, den du hier öffnen kannst.",

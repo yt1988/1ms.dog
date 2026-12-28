@@ -13,9 +13,39 @@
   const nm = svc => serviceName(svc, LANG);                  // a service's name in this page's language (src/lib.mjs)
   // Every service page has one of its own; a local favorite (Disney+, ESPN, LINE…) is only in a regional pack, not in
   // the global list, so a lookup in SVC.list alone finds nothing (that crashed /disneyplus/ on 2026-12-06, #169).
-  const byId = id => [...SVC.list, ...Object.values(SVC.packs).flat()].find(s => s.id === id);
+  const byId = id => [...SVC.list, ...PACK_SERVICES].find(s => s.id === id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // Small call-site fallbacks for browsers that lack newer built-ins (Safari 11/12, Chrome < 76): the bundle is
+  // built to ES2019 syntax, but missing functions still throw at the call site (docs/decisions.md).
+  const fromEntries = pairs => { const o = {}; for (const p of pairs) o[p[0]] = p[1]; return o; };
+  const settleAll = ps => Promise.all(ps.map(p => Promise.resolve(p).then(v => ({ status: "fulfilled", value: v }), e => ({ status: "rejected", reason: e }))));
+  const PACK_SERVICES = [].concat(...Object.values(SVC.packs));
+  // AbortController is missing before Safari 12.1 / Chrome 66; a fake signal is marked so fetch calls below drop it
+  // instead of failing the AbortSignal type check (the shell does the same on 1ms.dog, this covers self-hosted copies).
+  const newCtl = () => {
+    if (typeof AbortController === "function") return new AbortController();
+    let aborted = false; const ls = [];
+    const signal = { __msFake: 1, get aborted() { return aborted; }, addEventListener(t, f) { if (t === "abort") ls.push(f); }, removeEventListener(t, f) { const i = ls.indexOf(f); if (i >= 0) ls.splice(i, 1); } };
+    return { signal, abort() { if (aborted) return; aborted = true; for (const f of ls.slice()) { try { f(); } catch (e) {} } } };
+  };
+  const doFetch = (u, o) => {
+    if (o && o.signal && o.signal.__msFake) { const c = {}; for (const k in o) if (k !== "signal") c[k] = o[k]; o = c; }
+    return fetch(u, o);
+  };
+  // Service favicons (84 background images) load only when the field is near the viewport, so they do not compete
+  // with the first screen or the exit checks on phones; a service page's heading icon comes from --svc on <body>.
+  const loadIcons = () => {
+    if (typeof SVC_CSS !== "string" || !SVC_CSS || document.getElementById("svcCss")) return;
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.id = "svcCss"; l.href = SVC_CSS; document.head.appendChild(l);
+  };
+  const fieldEl = $(".field");
+  if (fieldEl) {
+    if (window.IntersectionObserver) {
+      const io = new window.IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadIcons(); io.disconnect(); } }, { rootMargin: "300px 0px" });
+      io.observe(fieldEl);
+    } else loadIcons();
+  }
   // A visitor who asked for less motion, or for fewer downloads, keeps the still dog: the running animation is
   // decoration, and the animated SVG is 18 KB on the wire (#180)
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,7 +71,7 @@
   const bust = u => u + (u.includes("?") ? "&" : "?") + "_1ms=" + Math.random().toString(36).slice(2, 10);
   // Built to ES2019 syntax, but a missing function still throws: AbortSignal.timeout (Safari 16, Chrome 103) and
   // Promise.any (Safari 14, Chrome 85) would stop the exit check on older browsers, so they are written out here
-  const timeout = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+  const timeout = ms => { const c = newCtl(); setTimeout(() => c.abort(), ms); return c.signal; };
   const anyOf = ps => new Promise((ok, no) => { let left = ps.length; if (!left) no(); for (const p of ps) Promise.resolve(p).then(ok, () => { if (!--left) no(); }); });
 
   /* ---------- theme and language (synced across the 1ms.dog tools) ---------- */
@@ -76,7 +106,7 @@
   dogImg.addEventListener("error", queueDogRig, { once: true });
   if (dogImg.complete) queueDogRig();
   function inlineDog() {
-    fetch("/assets/shiba-run.svg").then(r => { if (!r.ok) throw new Error("dog image"); return r.text(); }).then(x => {
+    doFetch("/assets/shiba-run.svg").then(r => { if (!r.ok) throw new Error("dog image"); return r.text(); }).then(x => {
       const svg = new DOMParser().parseFromString(x, "image/svg+xml").documentElement;
       if (svg.nodeName !== "svg") return;
       svg.setAttribute("viewBox", "150 20 700 420");
@@ -273,7 +303,7 @@
   // and IPv6-only hosts, WebRTC over UDP) and group what they see by network: usually one exit, often a local one
   // plus a proxy. Every check answers CORS, so this works from the static page.
 
-  const getJ = (u, ms = 5000) => fetch(bust(u), { cache: "no-store", credentials: "omit", signal: timeout(ms) }).then(r => r.ok ? r.json() : Promise.reject());
+  const getJ = (u, ms = 5000) => doFetch(bust(u), { cache: "no-store", credentials: "omit", signal: timeout(ms) }).then(r => r.ok ? r.json() : Promise.reject());
   const firstIp = (list, f) => anyOf(list.map(([u, k]) => getJ(u).then(j => j[k] && fam(j[k]) === f ? { ip: j[k] } : Promise.reject())));
   // each check → { ip, geo? }, geo = { cc, city, asn, org }
   // The shell answers /_ms/me on every 1ms.dog host from what Cloudflare knows of this connection (no third party, not
@@ -292,16 +322,16 @@
     if (!m) { m = document.createElement("meta"); m.setAttribute("name", "ms-auth"); document.head.append(m); }
     m.setAttribute("content", v);
   };
-  const refreshAuth = () => fetch("/_ms/token", { cache: "no-store", signal: timeout(3000) })
+  const refreshAuth = () => doFetch("/_ms/token", { cache: "no-store", signal: timeout(3000) })
     .then(r => r.ok ? r.json() : null).then(j => { const v = (j && j.token) || ""; if (v) setAuth(v); return v; }).catch(() => "");
   const anchorJ = (url, ms) => anchorJSON(url, {
     token: authToken(),
-    request: (u, headers) => fetch(bust(u), { cache: "no-store", credentials: "omit", signal: timeout(ms), headers }),
+    request: (u, headers) => doFetch(bust(u), { cache: "no-store", credentials: "omit", signal: timeout(ms), headers }),
     refresh: refreshAuth,
   });
   // What the site's own edge says about this connection, asked once: the direct exit's geo and whether the
   // mainland anchor is worth a request.
-  const own = fetch("/_ms/me", { cache: "no-store", signal: timeout(3000) }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
+  const own = doFetch("/_ms/me", { cache: "no-store", signal: timeout(3000) }).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
   const CHECKS = [
     // Our own two anchors: a mainland domain no split-tunnel list carries and the overseas probe. They say which
     // path an exit takes; the direct/proxy verdict still comes from the exit's own network. The mainland one is
@@ -348,7 +378,7 @@
 
   async function checkExits() {
     // this site's own Cloudflare trace says whether WARP carries the traffic
-    fetch("/cdn-cgi/trace", { cache: "no-store", signal: timeout(5000) }).then(r => r.ok ? r.text() : "")
+    doFetch("/cdn-cgi/trace", { cache: "no-store", signal: timeout(5000) }).then(r => r.ok ? r.text() : "")
       .then(x => { NET.warp = (/^warp=(\w+)/m.exec(x) || [])[1] || "off"; }).catch(() => {});
     // An address only a geo-less check saw (ipip.net, IPv4/IPv6-only hosts, WebRTC) is looked up right away; until
     // its network is known it isn't shown, so it never appears as an exit of its own and then merges into another.
@@ -364,7 +394,7 @@
       }).catch(() => {}).finally(tick));
     };
     renderExits();
-    await Promise.allSettled(CHECKS.map(([name, f]) => f().finally(tick).then(res => {
+    await settleAll(CHECKS.map(([name, f]) => f().finally(tick).then(res => {
       for (const r of [].concat(res)) {
         if (!r || !r.ip) continue;
         NET.seen.push({ ip: r.ip, by: name });
@@ -373,7 +403,7 @@
       for (const { ip } of NET.seen) if (!geoOf(NET.geo, ip)) lookup(ip);
       group(); renderExits();
     })));
-    await Promise.allSettled(lookups);
+    await settleAll(lookups);
     NET.done = true; group(); renderExits();
     if (NET.groups[0] && NET.groups[0].cc) pickPack(NET.groups[0].cc);
   }
@@ -425,9 +455,15 @@
   // page to the speed test
   const EGRESS_AI = ["chatgpt", "claude", "grok", "copilot"];
   function renderVLinks() {
+    const groupList = !D.spot && D.set ? (D.set.kind === "cat" ? SVC.list.filter(s => s.cat === D.set.id) : SVC.packs[D.set.id]) : null;
+    const groupUnlock = groupList && groupList.some(s => SVC.unlock[s.id]);
     const l = [!CHECK && toolHref("check") && ext("check", "", t("l_check")),
       D.spot && EGRESS_AI.includes(D.spot) && toolHref("egress") && ext("egress", "chatgpt-ip/", t("l_ai", { s: nm(byId(D.spot)) })),
+      // every service page and group page links the exit view and, where relevant, the unlock check
+      D.spot && !EGRESS_AI.includes(D.spot) && toolHref("egress") && ext("egress", "", t("egress_link")),
+      groupList && toolHref("egress") && ext("egress", "", t("egress_link")),
       D.spot && SVC.unlock[D.spot] && toolHref("unlock") && ext("unlock", SVC.unlock[D.spot] + "/", t("unlock_one", { s: nm(byId(D.spot)) })),
+      groupUnlock && toolHref("unlock") && ext("unlock", "", t("l_unlock")),
       toolHref("speed") && ext("speed", "", t("l_speed"))].filter(Boolean);
     const el = $("#vLinks"); el.innerHTML = l.join(""); el.hidden = !l.length;
   }
@@ -483,7 +519,7 @@
   let pack = D.pack;
   const rowHtml = s => `<li class="row" id="t-${s.id}"><a class="nm" href="${D.paths[LANG]}${s.id}/">${esc(nm(s))}</a><span class="trk"><i class="tail"></i><i class="b"></i></span><b class="ms">–</b></li>`;
   // a single-service page (/chatgpt/, /zh-cn/dockerhub/…) tests only that service, more thoroughly
-  const ONE = D.spot ? [...SVC.list, ...Object.values(SVC.packs).flat()].find(s => s.id === D.spot) : null, ONE_N = 10;
+  const ONE = D.spot ? [...SVC.list, ...PACK_SERVICES].find(s => s.id === D.spot) : null, ONE_N = 10;
   // a group page (/ai/, /region/jp/…) tests just that category's or region's services
   const GRP = D.set ? { ...D.set, list: D.set.kind === "cat" ? SVC.list.filter(s => s.cat === D.set.id) : PACKS[D.set.id] } : null, GRP_N = 5;
   const SUBS = ONE && SVC.subs[ONE.id] || [];                  // a service page's parts: Telegram's data centers
@@ -508,7 +544,7 @@
     // its legend, made here rather than sent in every page's HTML: it links to the status page
     if (!$("#tkoLeg") && $(".axis")) $(".axis").insertAdjacentHTML("beforeend", `<a class="tko" id="tkoLeg" href="${$(".brand").getAttribute("href")}status/"><i></i><b>${esc(t("tko_leg"))}</b></a>`);
   }
-  if ($(".field")) fetch("/baseline.json").then(r => r.ok ? r.json() : null).then(j => {
+  if ($(".field")) doFetch("/baseline.json").then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !j.services || !Object.keys(j.services).length || Date.now() - Date.parse(j.at) > 864e5) return;   // a day old: none
     BASE = j.services; markBase();
     allServices().forEach(paintRow);                          // rows already back: their route link follows the baseline
@@ -562,14 +598,14 @@
       signal.addEventListener("abort", () => fin(null), { once: true });
       img.referrerPolicy = "no-referrer"; img.src = s.raw ? s.url : bust(s.url);
     });
-    const ctl = new AbortController(), stop = () => ctl.abort(), tm = setTimeout(stop, timeout);
+    const ctl = newCtl(), stop = () => ctl.abort(), tm = setTimeout(stop, timeout);
     signal.addEventListener("abort", stop);
     let ms = null, pop = null;
     try {
       // a service whose node can be read goes in cors mode: still a simple request (GET or HEAD, no custom
       // headers), so no preflight and the same single round trip
       const u = s.raw ? s.url : bust(s.url);
-      const r = await fetch(u, { method: s.m || "GET", mode: cors ? "cors" : "no-cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: ctl.signal });
+      const r = await doFetch(u, { method: s.m || "GET", mode: cors ? "cors" : "no-cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: ctl.signal });
       ms = performance.now() - t0;
       if (cors) pop = await POP[s.pop](r, u).catch(() => null);
     } catch (e) {}
@@ -588,7 +624,7 @@
   // the node from a sibling URL on the same edge network, once, while the timed requests run
   async function sidePop(s, r) {
     try {
-      const u = s.popUrl, x = await fetch(u, { mode: "cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: timeout(WARM_TIMEOUT) });
+      const u = s.popUrl, x = await doFetch(u, { mode: "cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: timeout(WARM_TIMEOUT) });
       const p = await POP[s.pop](x, u);
       if (p && R.get(s.id) === r) { r.pop = p; paintPop(s); }
     } catch (e) {}
@@ -681,7 +717,7 @@
   let RUN = null, LAST_DONE = false;
   async function runList(list, n, full) {
     if (RUN) RUN.ctl.abort();
-    const q = list.slice(), ctl = new AbortController(), run = RUN = { ctl, q, full, n: list.length, d: 0 };
+    const q = list.slice(), ctl = newCtl(), run = RUN = { ctl, q, full, n: list.length, d: 0 };
     if (D.spot) q.sort((a, b) => (b.id === D.spot) - (a.id === D.spot));
     if (full) { clearTimeout(lineT); setMood("run"); say(runsToday() > 10 && Math.random() < 0.5 ? "mood_tired" : "mood_run"); setBusy(true); }
     const worker = async () => { while (q.length && !ctl.signal.aborted) { const s = q.shift(); await runOne(s, SUBS.includes(s) ? GRP_N : n, ctl.signal); run.d++; if (median(R.get(s.id).s) != null) run.ok = true; progress(run); blocked(run); } };
@@ -937,10 +973,10 @@
   const whereOf = g => g ? [g.city, g.cc && country(g.cc)].filter(Boolean).join(", ") : "";
   const exitsFor = show => show ? NET.groups : NET.groups.map(g => ({ ...g, city: "", org: "", asn: null }));
   const resultCode = show => encodeShare({ ts: SHARED && sharedOn ? SHARED.ts : Date.now(), pack, groups: exitsFor(show),
-    res: Object.fromEntries(allServices().filter(s => R.get(s.id) && R.get(s.id).st === "done").map(s => [s.id, median(R.get(s.id).s)])) });
+    res: fromEntries(allServices().filter(s => R.get(s.id) && R.get(s.id).st === "done").map(s => [s.id, median(R.get(s.id).s)])) });
   if ($("#share")) $("#share").onclick = async () => {
     if (!lastSum) return;
-    const mod = await import("/assets/share/share.js?v=11").catch(() => null);
+    const mod = await import("/assets/share/share.js?v=12").catch(() => null);
     if (!mod) { window.msShareDown && window.msShareDown(); return; }
     const { share } = mod;
     const s = lastSum, card = cardLayout();
@@ -965,7 +1001,7 @@
         : $("#vHead").textContent,
       data: { page: PAGE, lang: LANG, pack, shared: !!(SHARED && sharedOn), link: done.length ? location.origin + PAGE + "r/" + resultCode(false) : null,
         exits: NET.groups.map(g => ({ cc: g.cc, proxy: g.proxy })),
-        results: Object.fromEntries(done.map(x => { const r = R.get(x.id); return [x.id, { md: median(r.s), cold: r.w == null ? null : Math.round(r.w), s: r.s, pop: r.pop || undefined }]; })) },
+        results: fromEntries(done.map(x => { const r = R.get(x.id); return [x.id, { md: median(r.s), cold: r.w == null ? null : Math.round(r.w), s: r.s, pop: r.pop || undefined }]; })) },
     };
   };
 
@@ -1096,7 +1132,7 @@
     NET.groups = S.groups; NET.done = true; renderExits(); $("#eye").hidden = true;
     for (const s of allServices()) if (s.id in S.res) { R.set(s.id, { w: null, s: S.res[s.id] == null ? [] : [S.res[s.id]], st: "done" }); paintRow(s); }
     summarize(false);
-    const { received } = await import("/assets/share/share.js?v=11");
+    const { received } = await import("/assets/share/share.js?v=12");
     RCV = received({ lang: LANG, ts: S.ts, at: $(".hero"), test: () => { VS = encodeShare(SHARED); leaveShared(); start(3); } });
   }
   let sharedOn = false;
@@ -1137,7 +1173,7 @@
 
   const CMPS = CLINK && !CHECK && $("#cmpBox") ? [parseShare(CLINK[1], PACKS), parseShare(CLINK[2], PACKS)] : null;
   let cmpOn = false, CV = null, CS = null;
-  const names = Object.fromEntries([...SVC.list, ...Object.values(PACKS).flat()].map(s => [s.id, nm(s)]));
+  const names = fromEntries([...SVC.list, ...PACK_SERVICES].map(s => [s.id, nm(s)]));
   // the same input the Worker gives it (src/worker.js compareView)
   const cmpView = compare => {
     const side = S => ({ ts: S.ts, sub: show => exitsText(show ? S.groups : bare(S).groups, country, t) });
@@ -1157,7 +1193,7 @@
   // the head and the share button are in the banner only on a compare page: the Worker puts them there (src/worker.js)
   if ($("#cmpShare")) $("#cmpShare").onclick = async () => {
     if (!CV) return;
-    const mod = await import("/assets/share/share.js?v=11").catch(() => null);
+    const mod = await import("/assets/share/share.js?v=12").catch(() => null);
     if (!mod) { window.msShareDown && window.msShareDown(); return; }
     const { share } = mod;
     const code = (S, show) => encodeShare(show ? S : bare(S));
@@ -1207,7 +1243,7 @@
       findings,
       facts: { median: r1(lastSum.md), localMedian: r1(v.local.md), globalMedian: r1(v.global.md),
         unreachable: done.filter(s => med(s) == null).map(s => s.id),
-        ms: Object.fromEntries(KEY_MS.map(id => done.find(s => s.id === id)).filter(Boolean).map(s => [s.id, r1(med(s))])) } });
+        ms: fromEntries(KEY_MS.map(id => done.find(s => s.id === id)).filter(Boolean).map(s => [s.id, r1(med(s))])) } });
   }
   // the report sizes the frame to the content
   if (CHECK && window.ResizeObserver) {

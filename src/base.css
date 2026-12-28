@@ -74,8 +74,6 @@
   --t5: #d23a2f;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  {
-  --bg: #1c1c1c;
   --ink: #ffb63f;
   --ink-fg: #2a1600;
   --warn: #f5a524;
@@ -87,7 +85,6 @@
   --t3: #f5c524;
   --t4: #f59e42;
   --t5: #f56565;
-  : };
 } }
 :root[data-theme="dark"] {
   --ink: #ffb63f;

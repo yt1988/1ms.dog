@@ -100,7 +100,7 @@ export default {
 
   ipqs_t: "이 IP가 깨끗한지 확인",
 
-  asn_t: "이 네트워크(AS) 조회", l_v6: "IPv6 전체 테스트", l_v6_none: "IPv6가 없어요: 테스트하기", l_who: "사이트가 볼 수 있는 다른 정보", l_speed: "다운로드·업로드 속도 측정", l_check: "전체 점검 받기", l_ai: "{s}가 보는 IP",
+  asn_t: "이 네트워크(AS) 조회", l_v6: "IPv6 전체 테스트", l_v6_none: "IPv6가 없어요: 테스트하기", l_who: "사이트가 볼 수 있는 다른 정보", l_speed: "다운로드·업로드 속도 측정", l_check: "전체 점검 받기", l_ai: "{s}가 보는 IP", l_unlock: "이 회선에서 쓸 수 있는 AI·스트리밍 확인",
   // the command-line tool's card and dialog (home page)
   cli_h: "서버에서도 측정할 수 있어요",
   cli_sub: "VPS, 리눅스 서버, 공유기에서 이 명령을 실행하면 같은 서비스를 실제 HTTPS로 측정해 같은 판정을 내려요. 마지막에 이 페이지에서 열 수 있는 결과 링크도 보여 줘요.",

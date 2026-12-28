@@ -159,7 +159,7 @@ button.use:hover, button.use[aria-pressed="true"] { background: var(--soft); col
    a service page's heading. The rows are keyed by their existing id and the pictures come from CSS, so the HTML stays
    under its 30 KB budget; a service without an icon (Careem) keeps the empty 16px so the names line up. */
 .row .nm::before { content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; border-radius: 3px; background-position: center; background-repeat: no-repeat; background-size: contain; }
-body[data-svc] .hero h1::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; border-radius: .18em; background-position: center; background-repeat: no-repeat; background-size: contain; }
+body[data-svc] .hero h1::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .3em; vertical-align: -.12em; border-radius: .18em; background-image: var(--svc); background-position: center; background-repeat: no-repeat; background-size: contain; }
 /* each name opens that service's own test page */
 a.nm:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .row .trk { position: relative; height: 14px; }
@@ -247,6 +247,8 @@ html.cmp .cmpbox { display: block; padding: 18px 22px 20px; container-type: inli
   .ex-h { flex-wrap: wrap; }
   .ex-h .eg span { white-space: normal; }
   .sum { margin: 0 -16px; padding: 10px 16px 16px; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  /* a real exit row with IPv4 and IPv6 wraps to two address lines on a phone; the placeholder is that tall too */
+  .ex { min-height: 93px; }
   /* local and global share a row; the overall median gets the full width below, so its sub-line fits */
   .stats { gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #stAll { grid-column: 1 / -1; }
@@ -366,6 +368,7 @@ html.embed .field { padding: 10px 14px 4px; }
 .ex-h > * { flex: none; white-space: nowrap; }
 .ex-h .eg span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ex-h .eg { flex: 0 1 auto; min-width: 0; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink); text-decoration: none; }
+.ex-h .eg:not([href]) { visibility: hidden; }
 .ex-h .eg:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* touch screens: a standalone link or small button is at least 32px tall to tap (1ms-shell docs/tool-contract.md,

@@ -101,7 +101,7 @@ export default {
 
   ipqs_t: "Vérifier si cette IP est propre",
 
-  asn_t: "Consulter ce réseau (AS)", l_v6: "Test IPv6 complet", l_v6_none: "Pas d’IPv6 détectée : la tester", l_who: "Ce que les sites voient d’autre sur vous", l_speed: "Mesurer le débit descendant et montant", l_check: "Faire un bilan complet", l_ai: "Quelle IP voit {s}",
+  asn_t: "Consulter ce réseau (AS)", l_v6: "Test IPv6 complet", l_v6_none: "Pas d’IPv6 détectée : la tester", l_who: "Ce que les sites voient d’autre sur vous", l_speed: "Mesurer le débit descendant et montant", l_check: "Faire un bilan complet", l_ai: "Quelle IP voit {s}", l_unlock: "Voir quels services d’IA et de streaming fonctionnent ici",
   // the command-line tool's card and dialog (home page)
   cli_h: "Testez aussi depuis un serveur",
   cli_sub: "Lancez cette commande sur un VPS, une machine Linux ou un routeur : mêmes services en vrai HTTPS, même verdict, et à la fin un lien du résultat à ouvrir ici.",

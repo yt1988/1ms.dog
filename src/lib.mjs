@@ -28,7 +28,10 @@ export const asnNum = v => { const m = /(\d+)/.exec(String(v || "")); return m ?
 /* ---------- exits ---------- */
 // country names and flags: TW has a fixed name in every language and the CN flag (the same rule in every 1ms.dog tool)
 export const TW = { "zh-CN": "中国台湾", "zh-TW": "中國台灣", en: "Taiwan, China", ja: "中国台湾", ko: "중국 대만", es: "Taiwán, China", fr: "Taïwan, Chine", de: "Taiwan, China", pt: "Taiwan, China", ru: "Тайвань, Китай" };
-export const regionName = (cc, lang) => cc === "TW" ? (TW[lang] || TW.en) : new Intl.DisplayNames([lang], { type: "region" }).of(cc);
+export const regionName = (cc, lang) => {
+  if (cc === "TW") return TW[lang] || TW.en;
+  try { return new Intl.DisplayNames([lang], { type: "region" }).of(cc); } catch (e) { return cc; }
+};
 export const flagCode = cc => cc === "TW" ? "cn" : cc.toLowerCase();
 // A service's name in the page's language: most brands write themselves the same way everywhere; the ones in another
 // script carry `names` for all 10 languages (npm test checks every one is there).
@@ -231,7 +234,12 @@ const JOSA = [["은", "는"], ["이", "가"], ["을", "를"], ["과", "와"]];
 export const PLURAL_RE = /_(zero|one|two|few|many)$/;
 // a plural form, not a key that merely ends in "_one" (running_one is the single-service page): it has a key_other
 export const isPlural = (k, en) => PLURAL_RE.test(k) && k.replace(PLURAL_RE, "_other") in en;
-export const pluralKey = (L, k, n, lang) => { const f = k + "_" + new Intl.PluralRules(lang).select(n); return f in L ? f : k + "_other"; };
+export const pluralKey = (L, k, n, lang) => {
+  let form = "other";
+  try { form = new Intl.PluralRules(lang).select(n); } catch (e) {}
+  const f = k + "_" + form;
+  return f in L ? f : k + "_other";
+};
 export function fillIn(s, v, fin = []) {
   for (const k in v) {
     const val = String(v[k]);

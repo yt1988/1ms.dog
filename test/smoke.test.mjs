@@ -40,6 +40,9 @@ test("every page starts without throwing: the home, group and status pages in bo
       // the links under the result are drawn at start, before any request: this is what stayed empty on /disneyplus/
       const calls = open(lang, d);
       assert.match(calls.html["#vLinks"] || "", /https:\/\/check\.1ms\.dog/, lang + " " + path + ": the result links are not drawn");
+      if (d.set && (d.set.id === "ai" || d.set.id === "video" || d.set.id === "social"))
+        assert.match(calls.html["#vLinks"] || "", /https:\/\/unlock\.1ms\.dog/, lang + " " + path + ": a group with unlock services links the unlock check");
+      if (d.set) assert.match(calls.html["#vLinks"] || "", /https:\/\/egress\.1ms\.dog/, lang + " " + path + ": a group page links the exit view");
     }
   }
 });
@@ -58,6 +61,9 @@ test("every service page starts and links the unlock check for the services it c
         assert.ok(links.includes("https://unlock.1ms.dog" + dir + UNLOCK[s.id] + "/"), lang + " " + d.paths[lang] + ": no unlock link");
         assert.ok(links.includes(serviceName(s, lang)), lang + " " + d.paths[lang] + ": the unlock sentence does not name " + s.id);
       }
+      // every service page links the exit view (AI services through their AI page); check is there too
+      assert.match(links, /https:\/\/egress\.1ms\.dog/, lang + " " + d.paths[lang] + ": no egress link");
+      assert.match(links, /https:\/\/check\.1ms\.dog/, lang + " " + d.paths[lang] + ": no check link");
     }
   }
 });

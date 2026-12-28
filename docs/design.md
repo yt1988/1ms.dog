@@ -44,6 +44,48 @@ disagree, so the preload is back from 2026-11-19 to read 48 hours of p75 before 
 The dog's animation and its `fetchpriority` stay as they are; only the first frame became a still (see "The dog",
 #179 item 3, approved 2026-12-12).
 
+## Mobile first paint and layout stability (2026-12-28)
+
+The 12-28 traffic snapshot put the home page's mobile first screen at h1 p75 ≈ 2.3 s (56% of the mobile load), and
+`/facebook/` was in the top nine pages (141 visits). On phones the h1 is the LCP element, and it waited for the
+render-blocking stylesheet while two high-priority preloads (the 29 KB Geist Latin font and the 10.7 KB still dog)
+and the shell's tag-gateway script competed for the same slow connection. The 84 service favicon background images
+in the stylesheet also started 84 requests at CSS parse time, and the exit row's height changed on mobile from the
+56 px placeholder to 93 px (IPv4 + IPv6 wrap to two lines), shifting the summary.
+
+Changes:
+
+- The still-dog and font preloads now carry `media="(min-width: 721px)"`: desktop keeps both preloads exactly as
+  before (#186, the still-dog preload decision is untouched), phones skip them. The font preload remains on trial
+  for desktop as above; this only stops it competing on phones.
+- `#dogImg` keeps `fetchpriority="high"` (and the desktop preload still starts it early) and gains `loading="lazy"`,
+  so a phone waits for CSS/layout before fetching the still instead of racing the stylesheet. On desktop the preload
+  is already in flight and the dog is still the LCP element.
+- Service favicons moved out of the blocking CSS into `assets/svc.<hash>.css`; `src/app.js` injects it only when the
+  `.field` is within 300 px of the viewport. A service page's single heading icon comes from `--svc` on `<body>`, so
+  `/facebook/` and other service pages need no extra stylesheet or image request at all.
+- On phones the exit row and its placeholder both reserve 93 px, and the exit header's EgressLens link is invisible
+  (not `display:none`) until `app.js` gives it an `href`, so the link appearing no longer changes the header height.
+  The dark ACCENT block in `src/base.css` was malformed (an extra `{` and `: };`), so dark mode kept the light
+  `--ink`/`--ink-fg`; it is valid CSS again, which also gives the v12 share banner the theme's ink foreground.
+- Long-tail pages got contextual links under the result without new HTML: check and speed everywhere, EgressLens on
+  every service and group page (the AI page for ChatGPT/Claude/Grok/Copilot), and the unlock check on every covered
+  service page and on groups with any covered service (`l_unlock` in all 10 languages). The home HTML stays within
+  its 30 KB budget by stripping only line indentation at build time.
+
+Measured on a local streaming mirror of the live shell HTML with the repository's `public/` assets, 375×667,
+400 ms RTT / 400 kbps, 4× CPU, cold cache, three interleaved rounds (before → after, medians):
+
+- home `/zh-cn/`: FCP 1,964 → 1,120 ms, h1 LCP 2,036 → 1,184 ms, CLS 0.20 → 0.004, load 10.26 → 3.66 s.
+- `/zh-cn/facebook/`: FCP 1,996 → 1,120 ms, LCP 1,996 → 1,172 ms, CLS 0.024 → 0.
+- desktop 1440×900 home: `#dogImg` LCP 2,108 → 1,632 ms.
+
+The old-kernel pass also added call-site fallbacks in `src/app.js` and `src/lib.mjs` for `Promise.allSettled`,
+`Object.fromEntries`, `Array.prototype.flat`, `Intl.PluralRules`, `Intl.DisplayNames` and a missing `AbortController`
+(a fake signal is marked and dropped before `fetch`, as the shell does). A browser run with those APIs deleted still
+rendered the exits, finished `/facebook/` and a full home test, and produced a share link; `npm test` also forbids
+the removed APIs in the built bundles. `npm run legacy` passes.
+
 ## Which exit is the proxy
 
 The label comes from the network's name, not from the route: an exit whose organization matches the hosting/VPS/cloud
@@ -92,7 +134,8 @@ questions from `docs` (how latency is measured, why it differs from ping, what t
 data goes), in the same words as the dialog. On group pages the result field comes before this block; a service
 page has no field, so the answers sit right under the call to action. No new copy and no `FAQPage` markup: the
 strings are reused, so all 10 languages stay in sync automatically, and the home page keeps the dialog only
-because its HTML is at the 30 KB budget. The largest long-tail page is 24.8 KB after the block; `npm test` pins
+because its HTML is at the 30 KB budget. The result links (`#vLinks`, rendered by `src/app.js`) add the exit view and
+the unlock check where they apply, so service and group pages link to the related tools without adding HTML bytes. The largest long-tail page is 24.8 KB after the block; `npm test` pins
 the block, its four fixed answers and the home page's exemption.
 
 ## Service favicons on field rows and service pages
@@ -102,7 +145,9 @@ the block, its four fixed answers and the home page's exemption.
   (home, category, region and Telegram's parts) and before a service page's heading (2026-12-18). The row icons are
   CSS `::before` backgrounds keyed by the row's existing id (`#t-<id>`) and the service page's `<body data-svc="<id>">`,
   so no markup or image tags are added to the 30 KB HTML budget; the dynamically redrawn local-pack rows get the
-  same icon from CSS. Careem has no icon and keeps an empty 16 px so names line up; the five Telegram data-centre
+  same icon from CSS. Since 2026-12-28 the row rules live in a separate `assets/svc.<hash>.css` loaded when the field
+  nears the viewport (the heading rule uses `--svc` on `<body>`), so they no longer compete with the first screen.
+  Careem has no icon and keeps an empty 16 px so names line up; the five Telegram data-centre
   rows use Telegram's icon. The name column widened from 100 to 112 px on field rows and 150 to 200 px on group
   pages (120 px on phones) so the longest localized names still fit beside the icon.
 - The icon library was audited on 2026-12-18: Google's favicon cache served several stale or wrong assets (Bilibili's

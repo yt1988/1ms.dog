@@ -5,8 +5,8 @@
 <script>{{prepaint}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{head}}
-<link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high">
-<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/shiba-still.webp" as="image" fetchpriority="high" media="(min-width: 721px)">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 721px)">
 <link rel="stylesheet" href="/assets/{{css}}">
 </head>
 <body{{bodyAttr}}>
@@ -45,7 +45,7 @@
         <h1>{{h1}}</h1>
         {{intro}}
         <div class="exits" id="exits">
-          <div class="ex-h"><span data-i="exit_h"></span><button class="mini" id="eye" type="button" data-i="hide"></button><a class="eg ext" data-tool="egress" target="_blank" rel="noopener" hidden><span data-i="egress_link"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M12 10v3.5H2.5V4H6"/></svg></a><span class="ex-p" id="exProg" aria-live="polite"></span></div>
+          <div class="ex-h"><span data-i="exit_h"></span><button class="mini" id="eye" type="button" data-i="hide"></button><a class="eg ext" data-tool="egress" target="_blank" rel="noopener"><span data-i="egress_link"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5h4.5V7M13.5 2.5 7.5 8.5M12 10v3.5H2.5V4H6"/></svg></a><span class="ex-p" id="exProg" aria-live="polite"></span></div>
           <ul id="exList"><li class="ex sk-row"><span class="sk-t" data-i="sniff"></span></li></ul>
           <p class="ex-note" id="exNote" hidden></p>
           <p class="links" id="exLinks" hidden></p>
@@ -54,7 +54,7 @@
 <div class="stage" id="stage" data-mood="sniff">
 <p class="bubble" id="bubble" aria-live="polite" data-i="mood_sniff"></p>
 <button class="dog" id="dog" type="button" aria-label="{{a:a_pet}}">
-<img src="/assets/shiba-still.webp" width="960" height="540" alt="{{a:a_dog}}" id="dogImg" fetchpriority="high" decoding="async">
+<img src="/assets/shiba-still.webp" width="960" height="540" alt="{{a:a_dog}}" id="dogImg" fetchpriority="high" loading="lazy" decoding="async">
 <span class="zzz" aria-hidden="true">z<i>z</i><b>z</b></span>
 </button>
 <span class="ground" aria-hidden="true"></span>

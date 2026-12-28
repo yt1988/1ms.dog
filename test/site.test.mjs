@@ -248,19 +248,24 @@ test("every service row and service page carries its favicon, and group results 
   const home = await page("");
   const href = /<link rel="stylesheet" href="(\/assets\/app\.[0-9a-f]+\.css)">/.exec(home)[1];
   const css = await readFile(new URL(href.slice(1), pub), "utf8");
+  const svcCssFile = (await readdir(new URL("assets/", pub))).find(f => /^svc\.[0-9a-f]+\.css$/.test(f));
+  assert.ok(svcCssFile, "the service icon stylesheet is missing");
+  const iconCss = await readFile(new URL("assets/" + svcCssFile, pub), "utf8");
+  const appFile = (await readdir(new URL("assets/", pub))).find(f => /^app\.[0-9a-f]+\.js$/.test(f));
+  assert.ok((await readFile(new URL("assets/" + appFile, pub), "utf8")).includes(`/assets/${svcCssFile}`), "app.js does not point at the icon stylesheet");
   for (const [id, f] of Object.entries(icons)) {
     assert.ok(await readFile(new URL("assets/svc/" + f, pub)).catch(() => null), "missing icon file " + f);
-    assert.ok(css.includes(`#t-${id} .nm:before`), "no row icon rule for " + id);
-    assert.ok(css.includes(`body[data-svc=${id}] .hero h1:before`), "no heading icon rule for " + id);
-    assert.ok(css.includes(`/assets/svc/${f}`), "icon file not referenced: " + f);
+    assert.ok(iconCss.includes(`#t-${id} .nm:before`), "no row icon rule for " + id);
+    assert.ok(iconCss.includes(`/assets/svc/${f}`), "icon file not referenced: " + f);
   }
   assert.ok(css.includes('.row .nm:before{content:""'), "the base row icon slot is missing");
   assert.ok(css.includes("body[data-svc] .hero h1:before{content:\"\""), "the heading icon slot is missing");
-  for (const n of [1, 2, 3, 4, 5]) assert.ok(css.includes(`#t-tg-dc${n} .nm:before`), "Telegram part icon missing: " + n);
+  assert.ok(css.includes("background-image:var(--svc)"), "the heading icon does not use the body's --svc");
+  for (const n of [1, 2, 3, 4, 5]) assert.ok(iconCss.includes(`#t-tg-dc${n} .nm:before`), "Telegram part icon missing: " + n);
   for (const [lang, slug] of LANGS) {
     const pre = slug ? slug + "/" : "";
-    assert.match(await page(pre + "chatgpt/"), /<body data-svc="chatgpt">/, lang + ": service page has no data-svc");
-    assert.match(await page(pre + "careem/"), /<body data-svc="careem">/, lang + "/careem/: service page has no data-svc");
+    assert.match(await page(pre + "chatgpt/"), /<body data-svc="chatgpt" style="--svc:url\(\/assets\/svc\/chatgpt\.png\)">/, lang + ": service page has no data-svc/--svc");
+    assert.match(await page(pre + "careem/"), /<body data-svc="careem" style="--svc:url\(\/assets\/svc\/careem\.ico\)">/, lang + "/careem/: service page has no data-svc/--svc");
     const grp = await page(pre + "ai/");
     assert.ok(grp.indexOf('<section class="field card"') >= 0 &&
       grp.indexOf('<section class="field card"') < grp.indexOf('<section class="faq card"'), lang + "/ai/: the result field must come before the FAQ");
@@ -276,6 +281,8 @@ test("the built scripts parse in older browsers: no optional chaining or nullish
     assert.doesNotMatch(s, /\?\?|\?\.(?![0-9])/, f + " has ?. or ??");
     // syntax is rewritten by the build, missing functions aren't: these throw before Safari 16 / 14, Chrome 103 / 85
     assert.doesNotMatch(s, /AbortSignal\.timeout|Promise\.any/, f + " calls a function older browsers lack");
+    // and these are missing before Safari 12.1 / 13 / 14.1, Chrome 73 / 76 / 81: call-site fallbacks only
+    assert.doesNotMatch(s, /Promise\.allSettled|Object\.fromEntries|\.flat\(|\.flatMap\(/, f + " calls a missing API without a call-site fallback");
   }
 });
 
