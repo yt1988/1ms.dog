@@ -58,9 +58,14 @@ Changes:
 - The still-dog and font preloads now carry `media="(min-width: 721px)"`: desktop keeps both preloads exactly as
   before (#186, the still-dog preload decision is untouched), phones skip them. The font preload remains on trial
   for desktop as above; this only stops it competing on phones.
-- `#dogImg` keeps `fetchpriority="high"` (and the desktop preload still starts it early) and gains `loading="lazy"`,
-  so a phone waits for CSS/layout before fetching the still instead of racing the stylesheet. On desktop the preload
-  is already in flight and the dog is still the LCP element.
+- `#dogImg` yields to the stylesheet with `fetchpriority="low"` (no `loading="lazy"`): the desktop preload keeps
+  `fetchpriority="high"` and still starts the still early, while on a phone the image is discovered in the body but
+  does not race the stylesheet; the desktop LCP is still the dog. A 2026-12-31 re-check of the desktop 1440×900
+  mirror (including the shell-injected `/metrics/` script) compared the pre-P0 page, `loading="lazy"` +
+  `fetchpriority="high"`, and `fetchpriority="low"`: pre-P0 LCP median 1,896–1,912 ms, lazy 1,768–1,780 ms, low
+  1,788–1,792 ms; phone h1 LCP was 1,392–1,396 ms for both lazy and low (vs 1,452 ms without either). The lazy
+  attribute was not the cause of the 2.1 s field p75 (the pre-P0 page was slower in the same mirror), and removing
+  it avoids any browser's lazy-loading delay on the desktop LCP image while keeping the phone win.
 - Service favicons moved out of the blocking CSS into `assets/svc.<hash>.css`; `src/app.js` injects it only when the
   `.field` is within 300 px of the viewport. A service page's single heading icon comes from `--svc` on `<body>`, so
   `/facebook/` and other service pages need no extra stylesheet or image request at all.
@@ -74,11 +79,15 @@ Changes:
   its 30 KB budget by stripping only line indentation at build time.
 
 Measured on a local streaming mirror of the live shell HTML with the repository's `public/` assets, 375×667,
-400 ms RTT / 400 kbps, 4× CPU, cold cache, three interleaved rounds (before → after, medians):
+400 ms RTT / 400 kbps, 4× CPU, cold cache, three interleaved rounds (before → after, medians). The first pass below
+served the HTML saved without a browser UA, so it did not carry the gateway's `/metrics/` script; the 2026-12-31
+desktop check added it (the absolute numbers move, the relative result holds: home h1 LCP in the mirror with
+`/metrics/` is ~1.39 s for the current page, ~1.74 s live):
 
 - home `/zh-cn/`: FCP 1,964 → 1,120 ms, h1 LCP 2,036 → 1,184 ms, CLS 0.20 → 0.004, load 10.26 → 3.66 s.
 - `/zh-cn/facebook/`: FCP 1,996 → 1,120 ms, LCP 1,996 → 1,172 ms, CLS 0.024 → 0.
-- desktop 1440×900 home: `#dogImg` LCP 2,108 → 1,632 ms.
+- desktop 1440×900 home (with `/metrics/`): pre-P0 1,896–1,912 ms → current (`fetchpriority="low"`, desktop
+  preload high) 1,788–1,792 ms.
 
 The old-kernel pass also added call-site fallbacks in `src/app.js` and `src/lib.mjs` for `Promise.allSettled`,
 `Object.fromEntries`, `Array.prototype.flat`, `Intl.PluralRules`, `Intl.DisplayNames` and a missing `AbortController`

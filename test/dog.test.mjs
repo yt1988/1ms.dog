@@ -6,10 +6,11 @@ import vm from "node:vm";
 const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 const scheduling = app.slice(app.indexOf('  const dogImg = $("#dogImg");'), app.indexOf("  function inlineDog()"));
 
-test("the first dog image is high priority, async decoded and keeps its reserved size", async () => {
+test("the first dog image keeps its reserved size and yields to the stylesheet; the desktop preload gives it high priority", async () => {
   const html = await readFile(new URL("../src/page.html", import.meta.url), "utf8");
   const image = html.match(/<img[^>]*id="dogImg"[^>]*>/)[0];
-  for (const attr of ['width="960"', 'height="540"', 'fetchpriority="high"', 'loading="lazy"', 'decoding="async"']) assert.ok(image.includes(attr));
+  for (const attr of ['width="960"', 'height="540"', 'fetchpriority="low"', 'decoding="async"']) assert.ok(image.includes(attr));
+  assert.ok(!image.includes("loading="), "no lazy loading on the LCP image: the desktop preload starts it, phones let CSS go first via low priority");
 });
 
 
